@@ -43,7 +43,7 @@ const getPreviewVariant = (type: ModuleType): string | null => {
 	return params.get(`preview-${type}`);
 };
 
-const isInline1Preview = (): boolean => getPreviewVariant('inline1') !== null;
+export const isInline1Preview = (): boolean => getPreviewVariant('inline1') !== null;
 const buildSDCUrl = (baseUrl: string, type: ModuleType): string => {
 	const forcedVariant = getForcedVariant(type);
 	const previewVariant = getPreviewVariant(type);
@@ -80,7 +80,7 @@ const getModuleData = async <PROPS>(
 	if (!response.ok) {
 		throw Error(
 			response.statusText ||
-				`Supporter Revenue ${type} | Api call returned HTTP status ${response.status}`,
+			`Supporter Revenue ${type} | Api call returned HTTP status ${response.status}`,
 		);
 	}
 	return await response.json();
@@ -137,14 +137,19 @@ const setSlotTargeting = (
 	if (responseData) {
 		const isPreview = isInline1Preview();
 
+		if (isPreview) {
+			window.googletag.setConfig({
+				targeting:
+					{ nba_preview: 'true' }
+			})
+		}
+
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
 				nba_id: responseData.meta.uuid ?? '', // SDC always returns a uuid for inline1, though it's optional in the model
-				...(isPreview
-					? { nba_preview: 'true' }
-					: { nba_pb: responseData.bid ?? '' }),
-			},
+				nba_pb: !isPreview && !!responseData.bid ? responseData.bid : ''
+			}
 		});
 	}
 };
