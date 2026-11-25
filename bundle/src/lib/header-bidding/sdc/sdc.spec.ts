@@ -126,6 +126,7 @@ describe('sdc', () => {
 						data: {
 							module: { name: 'inline1', props },
 							meta: { uuid: mockUUID },
+							bid: 0.12
 						},
 						tracking: {
 							uuid: mockUUID,
