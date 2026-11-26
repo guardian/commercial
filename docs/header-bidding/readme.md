@@ -71,7 +71,7 @@ This does the following:
 
 This does the following:
 
--   configure prebid.js including the current bidding timeout of 1500ms
+-   configure prebid.js including the current bidding timeout of 1250ms
 -   register a callback for the `bidWon` event to set the size of the advert
 
 #### load-advert.ts
