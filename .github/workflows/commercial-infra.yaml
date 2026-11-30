@@ -29,10 +29,10 @@ jobs:
         uses: ./.github/actions/setup-node-env
 
       - name: CDK test
-        run: pnpm --filter cdk test
+        run: pnpm --filter commercial-cdk test
 
       - name: CDK synth
-        run: pnpm --filter cdk synth
+        run: pnpm --filter commercial-cdk synth
 
       - name: Riff-Raff Upload
         uses: guardian/actions-riff-raff@9b7f9fe778957e6dc3ef4ab70fec015119ccba83 # v4.3.7
@@ -40,4 +40,4 @@ jobs:
           roleArn: ${{ secrets.GU_RIFF_RAFF_ROLE_ARN }}
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           projectName: dotcom::commercial-infra
-          configPath: ./cdk.out/dotcom::commercial-infra/riff-raff.yaml
+          configPath: cdk/cdk.out/dotcom::commercial-infra/riff-raff.yaml
