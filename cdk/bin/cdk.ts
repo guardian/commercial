@@ -9,5 +9,6 @@ export const commercialDevelopmentInfra = new CommercialInfra(
 	{
 		stack: 'frontend',
 		stage: 'INFRA',
+		riffRaffProjectName: 'dotcom::commercial-infra',
 	},
 );
