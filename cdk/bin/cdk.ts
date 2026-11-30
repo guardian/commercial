@@ -1,5 +1,5 @@
-import { GuRoot } from '@guardian/cdk/lib/constructs/root';
-import { CommercialInfra } from '../lib/commercialInfra';
+import { GuRoot } from '@guardian/cdk/lib/constructs/root.js';
+import { CommercialInfra } from '../lib/commercialInfra.ts';
 
 const cdkApp = new GuRoot();
 
@@ -10,5 +10,6 @@ export const commercialDevelopmentInfra = new CommercialInfra(
 		stack: 'frontend',
 		stage: 'INFRA',
 		riffRaffProjectName: 'dotcom::commercial-infra',
+		env: { region: 'eu-west-1' }
 	},
 );

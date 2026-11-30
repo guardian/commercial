@@ -1,16 +1,12 @@
-import { GuStack, type GuStackProps } from '@guardian/cdk/lib/constructs/core';
-import { GuDeveloperPolicy } from '@guardian/cdk/lib/constructs/iam';
+import { GuStack, type GuStackProps } from '@guardian/cdk/lib/constructs/core/index.js';
+import { GuDeveloperPolicy } from '@guardian/cdk/lib/constructs/iam/index.js';
 import type { App } from 'aws-cdk-lib';
 import { Effect, PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { StringParameter } from 'aws-cdk-lib/aws-ssm';
 
 export class CommercialInfra extends GuStack {
 	constructor(scope: App, id: string, props: GuStackProps) {
-		super(scope, id, {
-			env: { region: 'eu-west-1' },
-			stack: props.stack,
-			stage: props.stage,
-		});
+		super(scope, id, props);
 
 		const artifactsAccountId = StringParameter.valueForStringParameter(
 			this,

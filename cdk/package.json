@@ -3,6 +3,7 @@
 	"version": "1.0.0",
 	"description": "AWS configuration for commercial application development",
 	"main": "index.js",
+	"type": "module",
 	"scripts": {
 		"build": "tsc",
 		"test": "jest --verbose",
@@ -14,6 +15,7 @@
 	},
 	"devDependencies": {
 		"@guardian/cdk": "67.3.0",
+		"@guardian/tsconfig": "2.0.0",
 		"@types/jest": "30.0.0",
 		"@types/node": "26.6.6",
 		"aws-cdk": "2.1149.0",

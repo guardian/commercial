@@ -217,6 +217,9 @@ importers:
       '@guardian/cdk':
         specifier: 67.3.0
         version: 67.3.0(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)
+      '@guardian/tsconfig':
+        specifier: 2.0.0
+        version: 2.0.0
       '@types/jest':
         specifier: 30.0.0
         version: 30.0.0
@@ -1789,6 +1792,9 @@ packages:
 
   '@guardian/tsconfig@1.0.1':
     resolution: {integrity: sha512-PB24nZ6WTBB8aZ9EyxJw1vC5FYkGqwMQ/O5Oogp6P5HCQU5MN0JpUXvpYci7kwV2oXD1Az06UBnLyyVXOVMadQ==}
+
+  '@guardian/tsconfig@2.0.0':
+    resolution: {integrity: sha512-alvlrRwOF42tCcxkT4zL+0wauoywMK9FzRgZgx8BV/4ggVEUARTTeCc+HXIbG8Gj9EZkFWFVWJJrFLwqJAkgBw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8501,6 +8507,8 @@ snapshots:
       zod: 4.4.3
 
   '@guardian/tsconfig@1.0.1': {}
+
+  '@guardian/tsconfig@2.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
