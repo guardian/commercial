@@ -42,5 +42,5 @@ jobs:
           projectName: dotcom::commercial-infra
           configPath: cdk/cdk.out/dotcom::commercial-infra/riff-raff.yaml
           contentDirectories: |
-            cfn-eu-west-1-frontend-commercial-infra:
+            cdk.out:
               - cdk/cdk.out/CommercialDevelopmentInfra.template.json
