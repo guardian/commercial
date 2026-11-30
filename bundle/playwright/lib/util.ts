@@ -53,9 +53,14 @@ const countLiveblogInlineSlots = async (page: Page, isMobile: boolean) => {
 	return await page.locator(locator).count();
 };
 
+const doesPageHavePageskin = async (page: Page) => {
+	return await page.evaluate(() => window.guardian.config.page.hasPageSkin);
+};
+
 export {
 	clearCookie,
 	countLiveblogInlineSlots,
+	doesPageHavePageskin,
 	headerBiddingAnalyticsUrl,
 	waitForIsland,
 	waitForSlot,
