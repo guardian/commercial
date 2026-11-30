@@ -1,5 +1,15 @@
 # @guardian/commercial-core
 
+## 36.0.0
+
+### Major Changes
+
+- b694d58: Updates header bidder auction timeout values to 1250ms
+
+### Minor Changes
+
+- 0a771e9: Bump @guardian/consent-manager to 2.4.0 to ensure the onConsent callback only returns a consent reult when the user actively provides consent in the 2 US states where the banner is shown.
+
 ## 35.1.2
 
 ### Patch Changes
