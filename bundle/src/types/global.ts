@@ -341,7 +341,9 @@ interface Guardian extends CoreGuardian {
 			status: AdvertStatus | AdvertStatus[],
 			callback: (advert: Advert) => void,
 		) => void;
-		sdc?: { inline1?: { slotId: string; props: Inline1Props } };
+		sdc?: {
+			inline1?: { slotId: string; props: Inline1Props; bid?: string };
+		};
 	};
 	notificationEventHistory?: HeaderNotification[][];
 	page: {
