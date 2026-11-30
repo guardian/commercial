@@ -41,3 +41,6 @@ jobs:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           projectName: dotcom::commercial-infra
           configPath: cdk/cdk.out/dotcom::commercial-infra/riff-raff.yaml
+          contentDirectories: |
+            cfn-eu-west-1-frontend-commercial-infra:
+              - cdk/cdk.out/CommercialDevelopmentInfra.template.json
