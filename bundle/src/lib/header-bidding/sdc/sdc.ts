@@ -158,8 +158,13 @@ const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T> =>
 		promise.then(resolve, reject).finally(() => clearTimeout(timer));
 	});
 
+interface SdcInline1Props {
+	props: Inline1Props;
+	bid?: string;
+}
+
 // Store the result of the request to SDC
-let bidPromise: Promise<Inline1Props | null> | undefined;
+let bidPromise: Promise<SdcInline1Props | null> | undefined;
 
 const SDC_TIMEOUT_IN_MILLIS = 1500;
 
@@ -174,7 +179,10 @@ const requestBids = async (advert: Advert): Promise<void> => {
 		.then((response) => {
 			if (response.data) {
 				setSlotTargeting(advert, response.data);
-				return response.data.module.props;
+				return {
+					props: response.data.module.props,
+					bid: response.data.bid,
+				};
 			}
 			return null;
 		})
@@ -207,10 +215,11 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 		'[NBA] Event received from creative',
 		JSON.stringify(event),
 	);
-	const props = await bidPromise;
-	if (!props) {
+	const sdcProps = await bidPromise;
+	if (!sdcProps) {
 		return;
 	}
+	const { props, bid } = sdcProps;
 
 	// Check if the ID returned from the creative matches the intended ID of the campaign
 	if (props.tracking.campaignCode !== event.id) {
@@ -224,10 +233,12 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const slotId = `${adSlotIdPrefix}inline1`;
 	const adSlotNode = document.getElementById(slotId);
 	// Set on the window as well as dispatching, in case DCR's listener isn't ready yet
-	(window.guardian.commercial ??= {}).sdc = { inline1: { props, slotId } };
+	(window.guardian.commercial ??= {}).sdc = {
+		inline1: { props, slotId, ...(bid ? { bid: bid } : {}) },
+	};
 	adSlotNode?.dispatchEvent(
 		new CustomEvent('commercial.sdc-render', {
-			detail: { props },
+			detail: { props, bid },
 			bubbles: true,
 		}),
 	);

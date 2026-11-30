@@ -38,7 +38,11 @@ const bidResponse = {
 	ok: true,
 	json: () =>
 		Promise.resolve({
-			data: { module: { name: 'inline1', props }, meta: {} },
+			data: {
+				module: { name: 'inline1', props },
+				meta: {},
+				bid: '0.01',
+			},
 		}),
 };
 
@@ -547,12 +551,12 @@ describe('sdc', () => {
 			await sdc.onCreativeRender({ id: mockCampaignCode });
 
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { props, slotId: 'dfp-ad--inline1' },
+				inline1: { props, slotId: 'dfp-ad--inline1', bid: '0.01' },
 			});
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(
 				(onRender.mock.calls[0] as [CustomEvent<unknown>])[0].detail,
-			).toEqual({ props });
+			).toEqual({ props, bid: '0.01' });
 		});
 
 		it('returns null and does nothing when no bid was requested', async () => {
