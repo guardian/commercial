@@ -1,5 +1,6 @@
 import { buildPageTargeting as buildPageTargeting_ } from '@guardian/commercial-core/targeting/build-page-targeting';
 import type { ConsentState } from '@guardian/consent-manager';
+import { sdc } from './header-bidding/sdc/sdc';
 import { isUserLoggedIn } from './identity/api';
 import { getPageTargeting } from './page-targeting';
 
@@ -13,6 +14,12 @@ jest.mock('@guardian/commercial-core/geo/get-locale', () => ({
 
 jest.mock('@guardian/commercial-core/targeting/build-page-targeting', () => ({
 	buildPageTargeting: jest.fn(),
+}));
+
+jest.mock('./header-bidding/sdc/sdc', () => ({
+	sdc: {
+		isInline1Preview: jest.fn().mockReturnValue(false),
+	},
 }));
 
 const mockViewport = (width: number, height: number): void => {
@@ -153,5 +160,23 @@ describe('Build Page Targeting', () => {
 				}),
 			);
 		});
+	});
+
+	it('should omit nba_preview targeting when not in the inline1 preview', async () => {
+		buildPageTargeting.mockReturnValue({});
+		const isSignedIn = await isUserLoggedIn();
+		jest.mocked(sdc.isInline1Preview).mockReturnValue(false);
+		const pageTargeting = getPageTargeting(emptyConsent, isSignedIn);
+
+		expect(pageTargeting).toEqual({});
+	});
+
+	it('should set nba_preview targeting when in the inline1 preview', async () => {
+		buildPageTargeting.mockReturnValue({});
+		const isSignedIn = await isUserLoggedIn();
+		jest.mocked(sdc.isInline1Preview).mockReturnValue(true);
+		const pageTargeting = getPageTargeting(emptyConsent, isSignedIn);
+
+		expect(pageTargeting).toEqual({ nba_preview: 'true' });
 	});
 });
