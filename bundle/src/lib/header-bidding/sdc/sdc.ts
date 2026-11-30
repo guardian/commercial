@@ -140,7 +140,7 @@ const setSlotTargeting = (
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
-				nba_id: responseData.meta.campaignCode,
+				nba_id: responseData.meta.uuid ?? '', // SDC always returns a uuid for inline1, though it's optional in the model
 				...(isPreview
 					? { nba_preview: 'true' }
 					: { nba_pb: responseData.bid ?? '' }),
@@ -222,10 +222,10 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const { props, bid } = sdcProps;
 
 	// Check if the ID returned from the creative matches the intended ID of the campaign
-	if (props.tracking.campaignCode !== event.id) {
+	if (props.tracking.uuid !== event.id) {
 		log(
 			'commercial',
-			`ID from creative ${event.id} does not match SDC response ${props.tracking.campaignCode}`,
+			`ID from creative ${event.id} does not match SDC response ${props.tracking.uuid}`,
 		);
 		return;
 	}
