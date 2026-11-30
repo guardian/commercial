@@ -29,10 +29,10 @@ jobs:
         uses: ./.github/actions/setup-node-env
 
       - name: CDK test
-        run: pnpm --filter commercial-cdk test
+        run: pnpm --filter @guardian/commercial-cdk test
 
       - name: CDK synth
-        run: pnpm --filter commercial-cdk synth
+        run: pnpm --filter @guardian/commercial-cdk synth
 
       - name: Riff-Raff Upload
         uses: guardian/actions-riff-raff@9b7f9fe778957e6dc3ef4ab70fec015119ccba83 # v4.3.7

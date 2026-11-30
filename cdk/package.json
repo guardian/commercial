@@ -1,5 +1,5 @@
 {
-	"name": "commercial-cdk",
+	"name": "@guardian/commercial-cdk",
 	"version": "1.0.0",
 	"description": "AWS configuration for commercial application development",
 	"main": "index.js",
