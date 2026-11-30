@@ -11,6 +11,7 @@ import { prepareA9 } from './consented/prepare-a9';
 import { prepareGoogletag } from './consented/prepare-googletag';
 import { initPermutive } from './consented/prepare-permutive';
 import { preparePrebid } from './consented/prepare-prebid';
+import { prepareSdc } from './consented/prepare-sdc';
 import { removeDisabledSlots as closeDisabledSlots } from './consented/remove-slots';
 import { initTeadsCookieless } from './consented/teads-cookieless';
 import { initThirdPartyTags } from './consented/third-party-tags';
@@ -45,6 +46,7 @@ const commercialModules = [
 	initFillSlotListener,
 	prepareAdVerification,
 	initThirdPartyTags,
+	prepareSdc,
 	initPages,
 ];
 

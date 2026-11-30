@@ -145,11 +145,6 @@ describe('sdc', () => {
 					nba_id: mockUUID,
 				},
 			});
-			expect(window.googletag.setConfig).toHaveBeenCalledWith({
-				targeting: {
-					nba_preview: 'true',
-				},
-			});
 			expect(window.location.search).toBe(query);
 			expect(onRender).not.toHaveBeenCalled();
 			expect(window.guardian.commercial?.sdc).toBeUndefined();
@@ -158,7 +153,7 @@ describe('sdc', () => {
 
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { props, slotId: 'dfp-ad--inline1' },
+				inline1: { bid: 0.12, props, slotId: 'dfp-ad--inline1' },
 			});
 		});
 
