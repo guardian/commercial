@@ -21,6 +21,10 @@ indent_size = 2
 indent_style = space
 indent_size = 2
 
+[*.yaml]
+indent_style = space
+indent_size = 2
+
 [*.md]
 # Using tabs to indent pre-formatted code in markdown makes the spacing too extreme
 # when rendered on GitHub, so we revert back to spaces here.

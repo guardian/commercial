@@ -4,14 +4,8 @@
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
 		"traceResolution": true
-
 	},
 	"extends": "@guardian/tsconfig/tsconfig.json",
 	"include": ["lib/*.ts", "bin/*.ts"],
-	"exclude": [
-		"node_modules",
-		"dist",
-		"cdk.out",
-		"lib/**/__snapshots__/**"
-	]
+	"exclude": ["node_modules", "dist", "cdk.out", "lib/**/__snapshots__/**"]
 }

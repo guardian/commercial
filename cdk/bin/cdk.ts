@@ -10,6 +10,6 @@ export const commercialDevelopmentInfra = new CommercialInfra(
 		stack: 'frontend',
 		stage: 'INFRA',
 		riffRaffProjectName: 'dotcom::commercial-infra',
-		env: { region: 'eu-west-1' }
+		env: { region: 'eu-west-1' },
 	},
 );

@@ -30,7 +30,7 @@ jobs:
 
       - name: CDK test
         run: pnpm --filter cdk test
-      
+
       - name: CDK synth
         run: pnpm --filter cdk synth
 
@@ -41,4 +41,3 @@ jobs:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           projectName: dotcom::commercial-infra
           configPath: ./cdk.out/dotcom::commercial-infra/riff-raff.yaml
-            

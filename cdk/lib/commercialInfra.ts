@@ -1,4 +1,7 @@
-import { GuStack, type GuStackProps } from '@guardian/cdk/lib/constructs/core/index.js';
+import {
+	GuStack,
+	type GuStackProps,
+} from '@guardian/cdk/lib/constructs/core/index.js';
 import { GuDeveloperPolicy } from '@guardian/cdk/lib/constructs/iam/index.js';
 import type { App } from 'aws-cdk-lib';
 import { Effect, PolicyStatement } from 'aws-cdk-lib/aws-iam';
