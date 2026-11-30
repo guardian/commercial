@@ -140,10 +140,10 @@ const setSlotTargeting = (
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
-				nba_id: responseData.meta.uuid ?? '', // SDC always returns a uuid for inline1, though it's optional in the model
-				...(isPreview
-					? { nba_preview: 'true' }
-					: { nba_pb: responseData.bid ?? '' }),
+				// SDC always returns a uuid for inline1, though it's optional in the model
+				nba_id: responseData.meta.uuid ?? '',
+				// We don't send the bid amount for the preview functionality
+				...(!isPreview ? { nba_pb: responseData.bid ?? '' } : {}),
 			},
 		});
 	}
