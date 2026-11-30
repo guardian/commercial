@@ -100,7 +100,7 @@ describe('initialise', () => {
 		expect(window.pbjs.getConfig()).toMatchObject({
 			auctionOptions: {},
 			bidderSequence: 'random',
-			bidderTimeout: 1500,
+			bidderTimeout: 1250,
 			enableTIDs: true,
 			consentManagement: {
 				gdpr: {

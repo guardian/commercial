@@ -1,12 +1,12 @@
 /**
  * Unit: milliseconds
  */
-export const APS_AUCTION_TIMEOUT = 1_500;
+export const APS_AUCTION_TIMEOUT = 1_250;
 
 /**
  * Unit: milliseconds
  */
-export const PREBID_AUCTION_TIMEOUT = 1_500;
+export const PREBID_AUCTION_TIMEOUT = 1_250;
 
 /**
  * Unit: milliseconds

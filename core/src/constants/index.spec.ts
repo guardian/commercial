@@ -13,11 +13,11 @@ describe('Constant values are constant', () => {
 	});
 
 	test('APS_AUCTION_TIMEOUT', () => {
-		expect(APS_AUCTION_TIMEOUT).toBe(1500);
+		expect(APS_AUCTION_TIMEOUT).toBe(1250);
 	});
 
 	test('PREBID_AUCTION_TIMEOUT', () => {
-		expect(PREBID_AUCTION_TIMEOUT).toBe(1500);
+		expect(PREBID_AUCTION_TIMEOUT).toBe(1250);
 	});
 
 	test('PREBID_FAILSAFE_TIMEOUT', () => {
