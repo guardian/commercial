@@ -33,11 +33,6 @@ interface ModuleDataResponse<PROPS> {
 
 type ModuleType = 'inline1';
 
-const getForcedVariant = (type: ModuleType): string | null => {
-	const params = new URLSearchParams(window.location.search);
-	return params.get(`force-${type}`);
-};
-
 const getPreviewVariant = (type: ModuleType): string | null => {
 	const params = new URLSearchParams(window.location.search);
 	return params.get(`preview-${type}`);
@@ -45,13 +40,8 @@ const getPreviewVariant = (type: ModuleType): string | null => {
 
 const isInline1Preview = (): boolean => getPreviewVariant('inline1') !== null;
 const buildSDCUrl = (baseUrl: string, type: ModuleType): string => {
-	const forcedVariant = getForcedVariant(type);
 	const previewVariant = getPreviewVariant(type);
-
 	const queryParams = new URLSearchParams();
-	if (forcedVariant) {
-		queryParams.set('force', forcedVariant);
-	}
 	if (previewVariant !== null) {
 		queryParams.set('preview', previewVariant);
 	}
