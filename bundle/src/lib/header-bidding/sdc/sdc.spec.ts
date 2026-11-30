@@ -28,10 +28,10 @@ jest.mock('../../identity/api', () => ({
 	getAuthStatus: jest.fn().mockResolvedValue({ kind: 'SignedOut' }),
 }));
 
-const mockCampaignCode = 'testName:variantName';
+const mockUUID = 'fd5d98a0-a015-4df9-bc23-20bda68f35dd';
 const props = {
 	heading: 'Support us',
-	tracking: { campaignCode: mockCampaignCode },
+	tracking: { uuid: mockUUID },
 } as unknown as Inline1Props;
 
 const bidResponse = {
@@ -125,10 +125,10 @@ describe('sdc', () => {
 					Promise.resolve({
 						data: {
 							module: { name: 'inline1', props },
-							meta: { campaignCode: mockCampaignCode },
+							meta: { uuid: mockUUID },
 						},
 						tracking: {
-							campaignCode: mockCampaignCode,
+							uuid: mockUUID,
 						},
 					}),
 			});
@@ -141,7 +141,7 @@ describe('sdc', () => {
 			expect(new URL(url).searchParams.get('preview')).toBe(selection);
 			expect(advert.slot.setConfig).toHaveBeenCalledWith({
 				targeting: {
-					nba_id: mockCampaignCode,
+					nba_id: mockUUID,
 					nba_preview: 'true',
 				},
 			});
@@ -149,7 +149,7 @@ describe('sdc', () => {
 			expect(onRender).not.toHaveBeenCalled();
 			expect(window.guardian.commercial?.sdc).toBeUndefined();
 
-			await sdc.onCreativeRender({ id: mockCampaignCode });
+			await sdc.onCreativeRender({ id: mockUUID });
 
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(window.guardian.commercial?.sdc).toEqual({
@@ -514,7 +514,7 @@ describe('sdc', () => {
 					Promise.resolve({
 						data: {
 							module: { name: 'inline1', props },
-							meta: { campaignCode: mockCampaignCode },
+							meta: { uuid: mockUUID },
 							bid: '0.01',
 						},
 					}),
@@ -524,7 +524,7 @@ describe('sdc', () => {
 
 			expect(advert.slot.setConfig).toHaveBeenCalledTimes(1);
 			expect(advert.slot.setConfig).toHaveBeenCalledWith({
-				targeting: { nba_pb: '0.01', nba_id: mockCampaignCode },
+				targeting: { nba_pb: '0.01', nba_id: mockUUID },
 			});
 		});
 
@@ -548,7 +548,7 @@ describe('sdc', () => {
 			const onRender = jest.fn();
 			slot.addEventListener('commercial.sdc-render', onRender);
 
-			await sdc.onCreativeRender({ id: mockCampaignCode });
+			await sdc.onCreativeRender({ id: mockUUID });
 
 			expect(window.guardian.commercial?.sdc).toEqual({
 				inline1: { props, slotId: 'dfp-ad--inline1', bid: '0.01' },
@@ -563,7 +563,7 @@ describe('sdc', () => {
 			const onRender = jest.fn();
 			slot.addEventListener('commercial.sdc-render', onRender);
 
-			await sdc.onCreativeRender({ id: mockCampaignCode });
+			await sdc.onCreativeRender({ id: mockUUID });
 
 			expect(window.guardian.commercial?.sdc).toBeUndefined();
 			expect(onRender).not.toHaveBeenCalled();
@@ -576,11 +576,11 @@ describe('sdc', () => {
 			});
 			await sdc.requestBids(advert);
 
-			await sdc.onCreativeRender({ id: mockCampaignCode });
+			await sdc.onCreativeRender({ id: mockUUID });
 			expect(window.guardian.commercial?.sdc).toBeUndefined();
 		});
 
-		it('returns null when the campaignCode does not match the event ID', async () => {
+		it('returns null when the uuid does not match the event ID', async () => {
 			mockFetch.mockResolvedValue(bidResponse);
 			await sdc.requestBids(advert);
 
