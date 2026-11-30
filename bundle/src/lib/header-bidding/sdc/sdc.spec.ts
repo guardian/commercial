@@ -126,7 +126,6 @@ describe('sdc', () => {
 						data: {
 							module: { name: 'inline1', props },
 							meta: { uuid: mockUUID },
-							bid: 0.12,
 						},
 						tracking: {
 							uuid: mockUUID,
@@ -143,6 +142,7 @@ describe('sdc', () => {
 			expect(advert.slot.setConfig).toHaveBeenCalledWith({
 				targeting: {
 					nba_id: mockUUID,
+					nba_preview: 'true',
 				},
 			});
 			expect(window.location.search).toBe(query);
@@ -153,7 +153,7 @@ describe('sdc', () => {
 
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { bid: 0.12, props, slotId: 'dfp-ad--inline1' },
+				inline1: { props, slotId: 'dfp-ad--inline1' },
 			});
 		});
 
