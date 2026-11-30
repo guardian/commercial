@@ -1,0 +1,44 @@
+name: Commercial Infra
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches-ignore:
+      - gh-pages
+
+permissions: write-all
+
+jobs:
+  riff-raff:
+    name: Upload Infra Riff-Raff Artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: ./.github/actions/setup-node-env
+
+      - name: CDK test
+        run: pnpm --filter cdk test
+      
+      - name: CDK synth
+        run: pnpm --filter cdk synth
+
+      - name: Riff-Raff Upload
+        uses: guardian/actions-riff-raff@9b7f9fe778957e6dc3ef4ab70fec015119ccba83 # v4.3.7
+        with:
+          roleArn: ${{ secrets.GU_RIFF_RAFF_ROLE_ARN }}
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          projectName: dotcom::commercial-infra
+          configPath: ./cdk.out/dotcom::commercial-infra/riff-raff.yaml
+            
