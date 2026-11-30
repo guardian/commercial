@@ -20,6 +20,7 @@ export class CommercialInfra extends GuStack {
 			grantId: 'commercial-dcr-dev',
 			friendlyName:
 				'Run DCR locally for development on the commercial bundle',
+			withoutPolicyChecks: true, // needs broad access for auth token
 			statements: [
 				this.getAuthorisationToken(),
 				this.batchGetImage(artifactsAccountId),
