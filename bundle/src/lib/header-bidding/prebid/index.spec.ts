@@ -669,7 +669,7 @@ describe('IAB taxonomy integration', () => {
 		expect(config?.ortb2?.site?.content?.data).toEqual([
 			{
 				name: 'www.theguardian.com',
-				ext: { segtax: '6' },
+				ext: { segtax: 6 },
 				segment: [{ id: '100' }],
 			},
 		]);

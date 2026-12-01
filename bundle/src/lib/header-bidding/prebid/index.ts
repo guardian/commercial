@@ -121,7 +121,7 @@ const initialise = async (
 			const data = {
 				name: 'www.theguardian.com',
 				ext: {
-					segtax: mapTaxonomyToSegtax(CURRENT_TAXONOMY),
+					segtax: Number(mapTaxonomyToSegtax(CURRENT_TAXONOMY)),
 				},
 				segment: iabTaxonomyTags.map((tag) => ({
 					id: tag,
