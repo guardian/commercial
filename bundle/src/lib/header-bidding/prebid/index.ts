@@ -119,7 +119,7 @@ const initialise = async (
 
 		if (iabTaxonomyTags.length > 0) {
 			const data = {
-				name: 'iab_content_taxonomy',
+				name: 'www.theguardian.com',
 				ext: {
 					segtax: mapTaxonomyToSegtax(CURRENT_TAXONOMY),
 				},

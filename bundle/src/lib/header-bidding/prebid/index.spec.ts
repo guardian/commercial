@@ -668,7 +668,7 @@ describe('IAB taxonomy integration', () => {
 		const config = window.pbjs.getConfig();
 		expect(config?.ortb2?.site?.content?.data).toEqual([
 			{
-				name: 'iab_content_taxonomy',
+				name: 'www.theguardian.com',
 				ext: { segtax: '6' },
 				segment: [{ id: '100' }],
 			},
