@@ -240,6 +240,8 @@ export const sdc = {
 	onCreativeRender,
 };
 
+export type { ModuleDataResponse };
+
 // For testing
 export const _ = {
 	SDC_TIMEOUT_IN_MILLIS,
