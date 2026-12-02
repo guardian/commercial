@@ -153,8 +153,11 @@ describe('sdc', () => {
 
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { bid: 0.12, props, slotId: 'dfp-ad--inline1' },
+				inline1: { props, slotId: 'dfp-ad--inline1' },
 			});
+			expect(
+				(onRender.mock.calls[0] as [CustomEvent<unknown>])[0].detail,
+			).toEqual({ props, bid: undefined });
 		});
 
 		it.each(['empty', 'failed'])(

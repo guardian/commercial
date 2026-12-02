@@ -123,17 +123,15 @@ const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 const setSlotTargeting = (
 	advert: Advert,
 	responseData: ModuleDataResponse<Inline1Props>['data'],
+	bid?: string,
 ): void => {
 	if (responseData) {
-		const isPreview = isInline1Preview();
-
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
 				// SDC always returns a uuid for inline1, though it's optional in the model
 				nba_id: responseData.meta.uuid ?? '',
-				// We don't send the bid amount for the preview functionality
-				...(!isPreview ? { nba_pb: responseData.bid ?? '' } : {}),
+				...(bid !== undefined ? { nba_pb: bid } : {}),
 			},
 		});
 	}
@@ -168,10 +166,14 @@ const requestBids = async (advert: Advert): Promise<void> => {
 	bidPromise = withTimeout(fetchBid(), SDC_TIMEOUT_IN_MILLIS)
 		.then((response) => {
 			if (response.data) {
-				setSlotTargeting(advert, response.data);
+				// We never expose the bid amount for the preview functionality
+				const bid = isInline1Preview()
+					? undefined
+					: (response.data.bid ?? '');
+				setSlotTargeting(advert, response.data, bid);
 				return {
 					props: response.data.module.props,
-					bid: response.data.bid,
+					bid,
 				};
 			}
 			return null;
