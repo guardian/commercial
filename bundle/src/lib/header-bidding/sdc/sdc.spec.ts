@@ -157,7 +157,7 @@ describe('sdc', () => {
 			});
 			expect(
 				(onRender.mock.calls[0] as [CustomEvent<unknown>])[0].detail,
-			).toEqual({ props, bid: undefined });
+			).toEqual({ props });
 		});
 
 		it.each(['empty', 'failed'])(

@@ -131,7 +131,7 @@ const setSlotTargeting = (
 			targeting: {
 				// SDC always returns a uuid for inline1, though it's optional in the model
 				nba_id: responseData.meta.uuid ?? '',
-				...(bid !== undefined ? { nba_pb: bid } : {}),
+				...(bid ? { nba_pb: bid } : {}),
 			},
 		});
 	}
@@ -167,13 +167,14 @@ const requestBids = async (advert: Advert): Promise<void> => {
 		.then((response) => {
 			if (response.data) {
 				// We never expose the bid amount for the preview functionality
-				const bid = isInline1Preview()
-					? undefined
-					: (response.data.bid ?? '');
+				const bid =
+					!isInline1Preview() && response.data.bid
+						? response.data.bid
+						: undefined;
 				setSlotTargeting(advert, response.data, bid);
 				return {
 					props: response.data.module.props,
-					bid,
+					...(bid ? { bid } : {}),
 				};
 			}
 			return null;
@@ -211,7 +212,7 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	if (!sdcProps) {
 		return;
 	}
-	const { props, bid } = sdcProps;
+	const { props } = sdcProps;
 
 	// Check if the ID returned from the creative matches the intended ID of the campaign
 	if (props.tracking.uuid !== event.id) {
@@ -226,11 +227,11 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const adSlotNode = document.getElementById(slotId);
 	// Set on the window as well as dispatching, in case DCR's listener isn't ready yet
 	(window.guardian.commercial ??= {}).sdc = {
-		inline1: { props, slotId, ...(bid ? { bid: bid } : {}) },
+		inline1: { ...sdcProps, slotId },
 	};
 	adSlotNode?.dispatchEvent(
 		new CustomEvent('commercial.sdc-render', {
-			detail: { props, bid },
+			detail: sdcProps,
 			bubbles: true,
 		}),
 	);
