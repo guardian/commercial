@@ -123,17 +123,15 @@ const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 const setSlotTargeting = (
 	advert: Advert,
 	responseData: ModuleDataResponse<Inline1Props>['data'],
+	bid?: string,
 ): void => {
 	if (responseData) {
-		const isPreview = isInline1Preview();
-
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
 				// SDC always returns a uuid for inline1, though it's optional in the model
 				nba_id: responseData.meta.uuid ?? '',
-				// We don't send the bid amount for the preview functionality
-				...(!isPreview ? { nba_pb: responseData.bid ?? '' } : {}),
+				...(bid ? { nba_pb: bid } : {}),
 			},
 		});
 	}
@@ -168,10 +166,15 @@ const requestBids = async (advert: Advert): Promise<void> => {
 	bidPromise = withTimeout(fetchBid(), SDC_TIMEOUT_IN_MILLIS)
 		.then((response) => {
 			if (response.data) {
-				setSlotTargeting(advert, response.data);
+				// Do not send bid amount to GAM or Ophan when the preview feature is used
+				const bid =
+					!isInline1Preview() && response.data.bid
+						? response.data.bid
+						: undefined;
+				setSlotTargeting(advert, response.data, bid);
 				return {
 					props: response.data.module.props,
-					bid: response.data.bid,
+					...(bid ? { bid } : {}),
 				};
 			}
 			return null;
@@ -209,7 +212,7 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	if (!sdcProps) {
 		return;
 	}
-	const { props, bid } = sdcProps;
+	const { props } = sdcProps;
 
 	// Check if the ID returned from the creative matches the intended ID of the campaign
 	if (props.tracking.uuid !== event.id) {
@@ -224,11 +227,11 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const adSlotNode = document.getElementById(slotId);
 	// Set on the window as well as dispatching, in case DCR's listener isn't ready yet
 	(window.guardian.commercial ??= {}).sdc = {
-		inline1: { props, slotId, ...(bid ? { bid: bid } : {}) },
+		inline1: { ...sdcProps, slotId },
 	};
 	adSlotNode?.dispatchEvent(
 		new CustomEvent('commercial.sdc-render', {
-			detail: { props, bid },
+			detail: sdcProps,
 			bubbles: true,
 		}),
 	);
