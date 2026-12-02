@@ -166,7 +166,7 @@ const requestBids = async (advert: Advert): Promise<void> => {
 	bidPromise = withTimeout(fetchBid(), SDC_TIMEOUT_IN_MILLIS)
 		.then((response) => {
 			if (response.data) {
-				// We never expose the bid amount for the preview functionality
+				// Do not send bid amount to GAM or Ophan when the preview feature is used
 				const bid =
 					!isInline1Preview() && response.data.bid
 						? response.data.bid
