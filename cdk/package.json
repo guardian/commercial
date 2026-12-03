@@ -17,7 +17,7 @@
 		"@guardian/cdk": "67.3.0",
 		"@guardian/tsconfig": "2.0.0",
 		"@types/jest": "30.0.0",
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"aws-cdk": "2.1149.0",
 		"aws-cdk-lib": "2.278.0",
 		"constructs": "10.8.1",
