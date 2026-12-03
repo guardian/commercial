@@ -48,7 +48,7 @@
 		"@guardian/libs": "33.0.0",
 		"@guardian/ophan-tracker-js": "5.6.1",
 		"@guardian/source": "14.0.0",
-		"@playwright/test": "1.64.1",
+		"@playwright/test": "1.65.1",
 		"@types/google-publisher-tag": "1.20261102.0",
 		"@types/jest": "30.0.0",
 		"@types/lodash-es": "4.17.12",
