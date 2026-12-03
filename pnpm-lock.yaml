@@ -92,28 +92,28 @@ importers:
         version: link:../core
       '@guardian/consent-manager':
         specifier: 2.4.0
-        version: 2.4.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+        version: 2.4.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/core-web-vitals':
         specifier: 22.0.0
-        version: 22.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)(web-vitals@5.2.0)
+        version: 22.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)(web-vitals@5.2.0)
       '@guardian/identity-auth':
         specifier: 18.0.0
-        version: 18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
+        version: 18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/identity-auth-frontend':
         specifier: 20.1.0
-        version: 20.1.0(@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3))(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
+        version: 20.1.0(@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3))(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/libs':
         specifier: 33.0.0
-        version: 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+        version: 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/ophan-tracker-js':
-        specifier: 5.6.1
-        version: 5.6.1
+        specifier: 5.6.0
+        version: 5.6.0
       '@guardian/source':
         specifier: 14.0.0
         version: 14.0.0(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/support-dotcom-components':
         specifier: 12.4.0
-        version: 12.4.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(@guardian/newsletter-types@5.0.0(tslib@2.8.1)(typescript@6.0.3))(@guardian/ophan-tracker-js@5.6.1)(zod@4.4.3)
+        version: 12.4.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(@guardian/newsletter-types@5.0.0(tslib@2.8.1)(typescript@6.0.3))(@guardian/ophan-tracker-js@5.6.0)(zod@4.4.3)
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -245,14 +245,14 @@ importers:
     dependencies:
       '@guardian/consent-manager':
         specifier: 2.4.0
-        version: 2.4.0(@guardian/ophan-tracker-js@5.4.0)(tslib@2.8.1)(typescript@6.0.3)
+        version: 2.4.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/libs':
         specifier: 33.0.0
-        version: 33.0.0(@guardian/ophan-tracker-js@5.4.0)(tslib@2.8.1)(typescript@6.0.3)
+        version: 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
     devDependencies:
       '@guardian/ophan-tracker-js':
-        specifier: 5.4.0
-        version: 5.4.0
+        specifier: 5.6.0
+        version: 5.6.0
       '@types/jest':
         specifier: 30.0.0
         version: 30.0.0
@@ -1753,12 +1753,8 @@ packages:
       typescript:
         optional: true
 
-  '@guardian/ophan-tracker-js@5.4.0':
-    resolution: {integrity: sha512-VrKshlU1u+Ni5Pa0lEeK66Hl/+cedL+oBpl3w+PmTmjyS9NXnPrDaerM6T927WaKa9CVUxdsbVGJqPxZcS4n6w==}
-    engines: {node: '>=16'}
-
-  '@guardian/ophan-tracker-js@5.6.1':
-    resolution: {integrity: sha512-KDc0yYTVjTrdXxncH8bxuMoiIb5aYdgrAH1Ty7YqfXNr8YJ+2uQDJ61s6aQMQZVuZG3+dQBvO7OWt6MvEf7PGQ==}
+  '@guardian/ophan-tracker-js@5.6.0':
+    resolution: {integrity: sha512-zkY22plncKsWWR6pig8OUq/dJcbyYhDLVwrg8/I42RifzDGjRBqCVT0Ge6ZuM/8pBzEOXLQNWqN6ANXD3hEQNQ==}
     engines: {node: '>=16'}
 
   '@guardian/prettier@11.0.0':
@@ -8313,25 +8309,17 @@ snapshots:
       read-pkg-up: 7.0.1
       yargs: 17.7.3
 
-  '@guardian/consent-manager@2.4.0(@guardian/ophan-tracker-js@5.4.0)(tslib@2.8.1)(typescript@6.0.3)':
+  '@guardian/consent-manager@2.4.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.4.0)(tslib@2.8.1)(typescript@6.0.3)
-      '@guardian/ophan-tracker-js': 5.4.0
+      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/ophan-tracker-js': 5.6.0
       tslib: 2.8.1
     optionalDependencies:
       typescript: 6.0.3
 
-  '@guardian/consent-manager@2.4.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)':
+  '@guardian/core-web-vitals@22.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)(web-vitals@5.2.0)':
     dependencies:
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
-      '@guardian/ophan-tracker-js': 5.6.1
-      tslib: 2.8.1
-    optionalDependencies:
-      typescript: 6.0.3
-
-  '@guardian/core-web-vitals@22.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)(web-vitals@5.2.0)':
-    dependencies:
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       tslib: 2.8.1
       web-vitals: 5.2.0
     optionalDependencies:
@@ -8359,31 +8347,24 @@ snapshots:
       - supports-color
       - typescript
 
-  '@guardian/identity-auth-frontend@20.1.0(@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3))(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)':
+  '@guardian/identity-auth-frontend@20.1.0(@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3))(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
-      '@guardian/identity-auth': 18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/identity-auth': 18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       tslib: 2.8.1
     optionalDependencies:
       typescript: 6.0.3
 
-  '@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)':
+  '@guardian/identity-auth@18.0.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       tslib: 2.8.1
     optionalDependencies:
       typescript: 6.0.3
 
-  '@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.4.0)(tslib@2.8.1)(typescript@6.0.3)':
+  '@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
-      '@guardian/ophan-tracker-js': 5.4.0
-      tslib: 2.8.1
-    optionalDependencies:
-      typescript: 6.0.3
-
-  '@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)':
-    dependencies:
-      '@guardian/ophan-tracker-js': 5.6.1
+      '@guardian/ophan-tracker-js': 5.6.0
       tslib: 2.8.1
     optionalDependencies:
       typescript: 6.0.3
@@ -8394,11 +8375,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@guardian/ophan-tracker-js@5.4.0':
-    dependencies:
-      '@guardian/tsconfig': 1.0.1
-
-  '@guardian/ophan-tracker-js@5.6.1':
+  '@guardian/ophan-tracker-js@5.6.0':
     dependencies:
       '@guardian/tsconfig': 1.0.1
 
@@ -8414,11 +8391,11 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@guardian/support-dotcom-components@12.4.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3))(@guardian/newsletter-types@5.0.0(tslib@2.8.1)(typescript@6.0.3))(@guardian/ophan-tracker-js@5.6.1)(zod@4.4.3)':
+  '@guardian/support-dotcom-components@12.4.0(@guardian/libs@33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3))(@guardian/newsletter-types@5.0.0(tslib@2.8.1)(typescript@6.0.3))(@guardian/ophan-tracker-js@5.6.0)(zod@4.4.3)':
     dependencies:
-      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.1)(tslib@2.8.1)(typescript@6.0.3)
+      '@guardian/libs': 33.0.0(@guardian/ophan-tracker-js@5.6.0)(tslib@2.8.1)(typescript@6.0.3)
       '@guardian/newsletter-types': 5.0.0(tslib@2.8.1)(typescript@6.0.3)
-      '@guardian/ophan-tracker-js': 5.6.1
+      '@guardian/ophan-tracker-js': 5.6.0
       zod: 4.4.3
 
   '@guardian/tsconfig@1.0.1': {}
