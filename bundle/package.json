@@ -46,7 +46,7 @@
 		"@guardian/identity-auth": "18.0.0",
 		"@guardian/identity-auth-frontend": "20.1.0",
 		"@guardian/libs": "33.0.0",
-		"@guardian/ophan-tracker-js": "5.6.1",
+		"@guardian/ophan-tracker-js": "5.6.0",
 		"@guardian/source": "14.0.0",
 		"@playwright/test": "1.65.1",
 		"@types/google-publisher-tag": "1.20261109.1",
