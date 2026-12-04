@@ -203,6 +203,10 @@ const desktopRightRailMinAbove = (isConsentless: boolean) => {
 		return base + 250;
 	}
 
+	if (isImmersive) {
+		return base + 200;
+	}
+
 	return base;
 };
 
