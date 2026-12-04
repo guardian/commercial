@@ -1,4 +1,3 @@
-// Polyfill test environment (done by polyfill.io in production)
 require('core-js');
 
 const { TextEncoder } = require('util');
