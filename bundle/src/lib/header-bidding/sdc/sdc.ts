@@ -214,6 +214,19 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	}
 	const { props } = sdcProps;
 
+	const enrichedProps: SdcInline1Props = {
+		...sdcProps,
+		props: {
+			...props,
+			tracking: {
+				...props.tracking,
+				ophanPageId: window.guardian.config.ophan.pageViewId,
+				platformId: 'GUARDIAN_WEB',
+				referrerUrl: window.location.origin + window.location.pathname,
+			},
+		},
+	};
+
 	// Check if the ID returned from the creative matches the intended ID of the campaign
 	if (props.tracking.uuid !== event.id) {
 		log(
@@ -227,11 +240,11 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const adSlotNode = document.getElementById(slotId);
 	// Set on the window as well as dispatching, in case DCR's listener isn't ready yet
 	(window.guardian.commercial ??= {}).sdc = {
-		inline1: { ...sdcProps, slotId },
+		inline1: { ...enrichedProps, slotId },
 	};
 	adSlotNode?.dispatchEvent(
 		new CustomEvent('commercial.sdc-render', {
-			detail: sdcProps,
+			detail: enrichedProps,
 			bubbles: true,
 		}),
 	);
