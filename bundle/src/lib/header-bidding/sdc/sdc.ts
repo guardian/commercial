@@ -221,6 +221,8 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 			tracking: {
 				...props.tracking,
 				ophanPageId: window.guardian.config.ophan.pageViewId,
+				platformId: 'GUARDIAN_WEB',
+				referrerUrl: window.location.origin + window.location.pathname,
 			},
 		},
 	};
