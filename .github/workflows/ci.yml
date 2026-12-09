@@ -68,9 +68,7 @@ jobs:
       - name: Build core
         run: pnpm build:core
 
-      # Non-blocking until bundle/babel.config.json targets are aligned with the browserslist config
       - name: Check bundle and core syntax against browserslist
-        continue-on-error: true
         run: pnpm check:browserslist
 
       - name: Save build
