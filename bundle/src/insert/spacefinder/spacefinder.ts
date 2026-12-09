@@ -647,7 +647,12 @@ const findSpace = async (
 		? (document.querySelector<HTMLElement>(rules.bodySelector) ?? document)
 		: document;
 
-	window.performance.mark('commercial:spacefinder:findSpace:start');
+	// performance.mark/measure are unavailable on the oldest browserslist targets
+	if ('mark' in window.performance) {
+		window.performance.mark('commercial:spacefinder:findSpace:start');
+	} else {
+		log('commercial', 'performance.mark is not supported, skipping timing');
+	}
 
 	await getReady(rules, options);
 
@@ -664,13 +669,20 @@ const findSpace = async (
 		});
 	}
 
-	window.performance.mark('commercial:spacefinder:findSpace:end');
-
-	const measure = window.performance.measure(
-		'commercial:spacefinder:findSpace',
-		'commercial:spacefinder:findSpace:start',
-		'commercial:spacefinder:findSpace:end',
-	);
+	let measure: PerformanceMeasure | undefined;
+	if ('mark' in window.performance && 'measure' in window.performance) {
+		window.performance.mark('commercial:spacefinder:findSpace:end');
+		measure = window.performance.measure(
+			'commercial:spacefinder:findSpace',
+			'commercial:spacefinder:findSpace:start',
+			'commercial:spacefinder:findSpace:end',
+		);
+	} else {
+		log(
+			'commercial',
+			'performance.mark/measure is not supported, skipping timing',
+		);
+	}
 
 	log(
 		'commercial',

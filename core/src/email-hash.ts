@@ -31,6 +31,7 @@ async function hashEmailForClient(
 ): Promise<string> {
 	const normalisedEmail = normaliseEmail(email);
 	const textAsBuffer = new TextEncoder().encode(normalisedEmail);
+	// eslint-disable-next-line compat/compat -- no fallback for SubtleCrypto; unsupported in the oldest browserslist targets
 	const hashBuffer = await crypto.subtle.digest('SHA-256', textAsBuffer);
 	switch (client) {
 		case 'euid':

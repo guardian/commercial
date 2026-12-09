@@ -10,6 +10,7 @@ declare global {
 const supportsPerformanceAPI = () =>
 	typeof window !== 'undefined' &&
 	typeof window.performance !== 'undefined' &&
+	// eslint-disable-next-line compat/compat -- this is the feature detection itself
 	typeof window.performance.mark === 'function';
 
 interface EventTimerProperties {
@@ -152,6 +153,7 @@ class EventTimer {
 		}
 
 		return externalMarks.reduce((map, mark) => {
+			// eslint-disable-next-line compat/compat -- guarded by supportsPerformanceAPI()
 			const entries = window.performance.getEntriesByName(mark);
 			if (entries.length && entries[0]) {
 				map.set(mark, entries[0]);
@@ -234,6 +236,7 @@ class EventTimer {
 			return;
 		}
 
+		// eslint-disable-next-line compat/compat -- guarded by supportsPerformanceAPI()
 		const mark = window.performance.mark(name);
 
 		if (
@@ -260,6 +263,7 @@ class EventTimer {
 		const startMark = endMark.replace('End', 'Start');
 		const measureName = endMark.replace('End', '');
 		const startMarkExists =
+			// eslint-disable-next-line compat/compat -- only called from methods that have already passed supportsPerformanceAPI()
 			window.performance.getEntriesByName(startMark).length > 0;
 		if (startMarkExists) {
 			try {
