@@ -19,6 +19,7 @@
 		"build": "pnpm run --parallel --aggregate-output /^build:.*/",
 		"build:dev": "webpack -c webpack.config.dev.mjs",
 		"build:prod": "webpack -c webpack.config.prod.mjs",
+		"check:browserslist": "es-check checkBrowser \"./dist/prod/artifacts/**/*.commercial.js\" --module",
 		"clean": "rm -rf dist",
 		"start-dcr": "../scripts/start_dcr_container.sh",
 		"playwright:run": "playwright test",
