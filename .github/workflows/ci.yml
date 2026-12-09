@@ -65,6 +65,14 @@ jobs:
       - name: Build package
         run: pnpm build:bundle
 
+      - name: Build core
+        run: pnpm build:core
+
+      # Non-blocking until bundle/babel.config.json targets are aligned with the browserslist config
+      - name: Check bundle and core syntax against browserslist
+        continue-on-error: true
+        run: pnpm check:browserslist
+
       - name: Save build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

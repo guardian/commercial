@@ -1,5 +1,6 @@
-import globalConfigs from 'globals';
 import guardian from '@guardian/eslint-config';
+import compat from 'eslint-plugin-compat';
+import globalConfigs from 'globals';
 
 const rules = {
 	'id-denylist': ['error'],
@@ -44,7 +45,21 @@ export default [
 	},
 	...guardian.configs.recommended,
 	...guardian.configs.jest,
-	{},
+	{
+		// flag browser APIs unsupported by the browserslist targets in package.json
+		files: [
+			'bundle/src/**/*.ts',
+			'core/src/**/*.ts'
+		],
+		ignores: [
+			'**/*.spec.ts',
+			'**/*.test.ts'
+		],
+		...compat.configs['flat/recommended'],
+
+		// Warn rather than error: existing hits are feature-detected or low-risk
+		rules: { 'compat/compat': 'warn' },
+	},
 	{
 		files: ['bundle/src/**/*.ts'],
 		ignores: ['core/src/**/*.ts', 'cdk'],
