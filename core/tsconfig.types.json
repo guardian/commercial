@@ -3,9 +3,8 @@
 	"exclude": ["./src/**/*.test.ts", "./src/**/*.spec.ts"],
 	"compilerOptions": {
 		"noEmit": false,
-		"target": "ES2018"
-	},
-	"tsc-alias": {
-		"resolveFullPaths": true
+		"emitDeclarationOnly": true,
+		"declaration": true,
+		"outDir": "./dist/types"
 	}
 }

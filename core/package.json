@@ -15,28 +15,27 @@
 	"files": [
 		"dist"
 	],
-	"main": "dist/cjs/index.js",
-	"module": "dist/esm/index.js",
+	"main": "dist/index.js",
+	"module": "dist/index.js",
+	"types": "dist/types/index.d.ts",
 	"type": "module",
 	"exports": {
 		".": {
-			"import": "./dist/esm/index.js",
-			"require": "./dist/cjs/index.js",
+			"types": "./dist/types/index.d.ts",
+			"import": "./dist/index.js",
 			"workspace": "./src/index.ts"
 		},
 		"./*": {
-			"import": "./dist/esm/*.js",
-			"require": "./dist/cjs/*.js",
 			"workspace": "./src/*.ts"
 		},
 		"./package.json": "./package.json"
 	},
 	"scripts": {
-		"build": "pnpm run --parallel --aggregate-output /^build:.*/",
+		"build": "pnpm run build:js && pnpm run build:types",
 		"clean": "rm -rf dist",
-		"build:esm": "tsc --outDir ./dist/esm --project ./tsconfig.esm.json && tsc-alias --project ./tsconfig.esm.json",
-		"build:cjs": "tsc --outDir ./dist/cjs --project ./tsconfig.cjs.json",
-		"check:browserslist": "es-check checkBrowser \"./dist/esm/**/*.js\" --module --browserslistPath ../package.json && es-check checkBrowser \"./dist/cjs/**/*.js\" --browserslistPath ../package.json",
+		"build:js": "rolldown -c rolldown.config.mjs",
+		"build:types": "tsc --project ./tsconfig.types.json",
+		"check:browserslist": "es-check checkBrowser \"./dist/index.js\" --module --browserslistPath ../package.json",
 		"lint": "eslint .",
 		"prettier:check": "prettier . --check --cache",
 		"prettier:fix": "prettier . --write --cache",
@@ -59,8 +58,8 @@
 		"jest": "30.5.2",
 		"jest-environment-jsdom": "30.5.2",
 		"jest-environment-jsdom-global": "4.0.0",
+		"rolldown": "1.4.0",
 		"ts-jest": "29.4.15",
-		"tsc-alias": "1.9.12",
 		"type-fest": "5.10.0",
 		"typescript": "6.0.3"
 	},

@@ -4,7 +4,7 @@ This package contains the commercial (advertising) code that is loaded on all pa
 
 ## Development
 
-To develop the bundle locally on the bundle, run `pnpm serve` to start a local server. This will watch for changes and rebuild the bundle. Serving it at `http://localhost:3031`.
+To develop the bundle locally on the bundle, run `pnpm serve` to start a local server. This will watch for changes and rebuild the bundle (reload the page to pick up changes, there is no live reload). Serving it at `http://localhost:3031`.
 
 ### Working locally with DCR
 

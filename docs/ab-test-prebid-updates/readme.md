@@ -18,9 +18,9 @@ Add the new version of prebid as an alias alongside the current version in the `
 }
 ```
 
-### Webpack Configuration
+### Rolldown Configuration
 
-Copy the module aliases in the webpack for the new version of prebid:
+Copy the module aliases in `bundle/rolldown.config.mjs` for the new version of prebid:
 
 ```mjs
 alias: {
