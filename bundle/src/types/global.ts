@@ -324,8 +324,6 @@ interface Guardian extends CoreGuardian {
 	ophan?: Ophan;
 	config: Config;
 	queue: Array<() => Promise<void>>;
-	mustardCut?: boolean;
-	polyfilled?: boolean;
 	adBlockers: AdBlockers;
 	css: { onLoad: () => void; loaded: boolean };
 	articleCounts?: ArticleCounts;
@@ -437,23 +435,23 @@ declare global {
 export type {
 	A9AdUnitInterface,
 	BoostGaUserTimingFidelityMetrics,
-	ConfiantCallback,
 	ComscoreGlobals,
-	DfpEnv,
+	ConfiantCallback,
 	Config,
+	CustomIdTokenClaims,
+	DfpEnv,
 	Edition,
+	FetchBidResponse,
 	GoogleTimingEvent,
+	Newsletter,
 	Ophan,
 	OptOutFilledCallback,
 	PageConfig,
 	Permutive,
 	PrebidIndexSite,
-	UserConfig,
 	ServerSideABTest,
 	Stage,
 	TagAttribute,
 	ThirdPartyTag,
-	CustomIdTokenClaims,
-	FetchBidResponse,
-	Newsletter,
+	UserConfig,
 };
