@@ -55,7 +55,10 @@ const amIUsed = (
 			: properties,
 	};
 
-	window.navigator.sendBeacon(endpoint, JSON.stringify(event));
+	// sendBeacon is unavailable on the oldest browserslist targets
+	if ('sendBeacon' in window.navigator) {
+		window.navigator.sendBeacon(endpoint, JSON.stringify(event));
+	}
 };
 
 export { amIUsed, type AmIUsedLoggingEvent };
