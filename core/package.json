@@ -53,14 +53,14 @@
 		"@guardian/consent-manager": "2.4.0"
 	},
 	"devDependencies": {
-		"@guardian/ophan-tracker-js": "5.4.0",
+		"@guardian/ophan-tracker-js": "5.6.1",
 		"@types/jest": "30.0.0",
 		"@types/node": "26.6.11",
 		"jest": "30.5.2",
 		"jest-environment-jsdom": "30.5.2",
 		"jest-environment-jsdom-global": "4.0.0",
 		"ts-jest": "29.4.15",
-		"tsc-alias": "1.9.11",
+		"tsc-alias": "1.9.12",
 		"type-fest": "5.10.0",
 		"typescript": "6.0.3"
 	},
