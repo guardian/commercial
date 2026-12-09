@@ -47,14 +47,8 @@ export default [
 	...guardian.configs.jest,
 	{
 		// flag browser APIs unsupported by the browserslist targets in package.json
-		files: [
-			'bundle/src/**/*.ts',
-			'core/src/**/*.ts'
-		],
-		ignores: [
-			'**/*.spec.ts',
-			'**/*.test.ts'
-		],
+		files: ['bundle/src/**/*.ts', 'core/src/**/*.ts'],
+		ignores: ['**/*.spec.ts', '**/*.test.ts'],
 		...compat.configs['flat/recommended'],
 
 		// Warn rather than error: existing hits are feature-detected or low-risk
