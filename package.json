@@ -53,5 +53,5 @@
 	"browserslist": [
 		"extends @guardian/browserslist-config"
 	],
-	"packageManager": "pnpm@11.29.0"
+	"packageManager": "pnpm@12.28.0"
 }
