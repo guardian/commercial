@@ -39,7 +39,7 @@
 		"@babel/plugin-transform-runtime": "8.1.2",
 		"@babel/preset-env": "8.0.7",
 		"@babel/preset-react": "8.0.1",
-		"@guardian/browserslist-config": "9.0.0",
+		"@guardian/browserslist-config": "10.0.0",
 		"@guardian/commercial-core": "workspace:*",
 		"@guardian/support-dotcom-components": "12.4.0",
 		"@guardian/consent-manager": "2.4.0",

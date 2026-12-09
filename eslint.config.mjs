@@ -50,13 +50,8 @@ export default [
 		files: ['bundle/src/**/*.ts', 'core/src/**/*.ts'],
 		ignores: ['**/*.spec.ts', '**/*.test.ts'],
 		...compat.configs['flat/recommended'],
-		settings: {
-			// Polyfilled by DCR; this code only loads when window.guardian.polyfilled is set
-			polyfills: ['IntersectionObserver'],
-		},
 
-		// Warn rather than error: existing hits are feature-detected or low-risk
-		rules: { 'compat/compat': 'warn' },
+		rules: { 'compat/compat': 'error' },
 	},
 	{
 		files: ['bundle/src/**/*.ts'],

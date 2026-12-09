@@ -31,7 +31,9 @@
 		"cdk:synth": "pnpm --filter @guardian/commercial-cdk synth"
 	},
 	"devDependencies": {
+		"@babel/runtime": "8.1.5",
 		"@changesets/cli": "3.0.3",
+		"@guardian/browserslist-config": "10.0.0",
 		"@guardian/eslint-config": "16.0.0",
 		"@guardian/prettier": "11.0.0",
 		"@typescript-eslint/eslint-plugin": "8.74.0",

@@ -75,7 +75,6 @@ const lastPerformanceEntryIsNavigationType = (): boolean => {
 	if (!supportsPerformanceAPI()) {
 		return false;
 	}
-	// eslint-disable-next-line compat/compat -- guarded by supportsPerformanceAPI()
 	const navigationEvents = performance.getEntriesByType('navigation');
 	const lastNavigationEvent = navigationEvents[navigationEvents.length - 1];
 	// https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEntry/entryType#navigation
