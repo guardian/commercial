@@ -21,7 +21,7 @@ check_credentials() {
 pull_and_run_dcr() {
 	IMAGE_ACCOUNT_ID=$(aws ssm get-parameter --name /organisation/accounts/artifacts --profile frontend --region eu-west-1 --query "Parameter.Value" --output text)
 	REGISTRY="${IMAGE_ACCOUNT_ID}.dkr.ecr.eu-west-1.amazonaws.com"
-	IMAGE="${REGISTRY}/guardian/dotcom-rendering${IMAGE_IDENTIFIER}"
+	IMAGE="${REGISTRY}/guardian/dotcom-rendering/dotcom-rendering${IMAGE_IDENTIFIER}"
 
 	# Login to AWS ECR https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html
 	aws ecr get-login-password --profile frontend --region eu-west-1 | docker login --username AWS --password-stdin $REGISTRY
