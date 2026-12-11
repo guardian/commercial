@@ -51,8 +51,7 @@ export default [
 		ignores: ['**/*.spec.ts', '**/*.test.ts'],
 		...compat.configs['flat/recommended'],
 
-		// Warn rather than error: existing hits are feature-detected or low-risk
-		rules: { 'compat/compat': 'warn' },
+		rules: { 'compat/compat': 'error' },
 	},
 	{
 		files: ['bundle/src/**/*.ts'],
