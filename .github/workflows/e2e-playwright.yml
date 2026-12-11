@@ -39,7 +39,7 @@ jobs:
         with:
           githubRepository: guardian/dotcom-rendering
           app: dotcom-rendering
-          imageIdentifier: branch-main
+          imageIdentifier: latest
           roleArn: ${{ secrets.GU_ARTIFACTS_ROLE_ARN }}
 
       # We always run our commercial code against the latest main of DCR
