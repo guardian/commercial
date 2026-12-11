@@ -7,7 +7,7 @@
 # If you want to use a specific branch, provide this as an argument to this script.
 # Alternative identifiers are listed in the comments of PRs to `guardian/dotcom-rendering`.
 # NOTE: Include any leading `:` or `@` too.
-IMAGE_IDENTIFIER="${1:-":branch-main"}"
+IMAGE_IDENTIFIER="${1:-":latest"}"
 
 check_credentials() {
 	echo "Checking AWS credentials"
@@ -21,7 +21,7 @@ check_credentials() {
 pull_and_run_dcr() {
 	IMAGE_ACCOUNT_ID=$(aws ssm get-parameter --name /organisation/accounts/artifacts --profile frontend --region eu-west-1 --query "Parameter.Value" --output text)
 	REGISTRY="${IMAGE_ACCOUNT_ID}.dkr.ecr.eu-west-1.amazonaws.com"
-	IMAGE="${REGISTRY}/guardian/dotcom-rendering${IMAGE_IDENTIFIER}"
+	IMAGE="${REGISTRY}/guardian/dotcom-rendering/dotcom-rendering${IMAGE_IDENTIFIER}"
 
 	# Login to AWS ECR https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html
 	aws ecr get-login-password --profile frontend --region eu-west-1 | docker login --username AWS --password-stdin $REGISTRY
