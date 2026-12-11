@@ -34,12 +34,12 @@ jobs:
         uses: ./.github/actions/setup-node-env
 
       - name: Pull Image
-        uses: guardian/actions-ecr/pull@v1.1.0
+        uses: guardian/actions-ecr/pull@v2.0.0
         id: pull-image
         with:
           githubRepository: guardian/dotcom-rendering
           app: dotcom-rendering
-          imageIdentifier: branch-main
+          imageIdentifier: latest
           roleArn: ${{ secrets.GU_ARTIFACTS_ROLE_ARN }}
 
       # We always run our commercial code against the latest main of DCR
