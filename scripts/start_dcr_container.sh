@@ -7,7 +7,7 @@
 # If you want to use a specific branch, provide this as an argument to this script.
 # Alternative identifiers are listed in the comments of PRs to `guardian/dotcom-rendering`.
 # NOTE: Include any leading `:` or `@` too.
-IMAGE_IDENTIFIER="${1:-":branch-main"}"
+IMAGE_IDENTIFIER="${1:-":latest"}"
 
 check_credentials() {
 	echo "Checking AWS credentials"
