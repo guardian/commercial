@@ -45,9 +45,8 @@ const sectionsWithoutDesktopHeadingMargin = isInHoldback
 	? holdbackHighValueSections
 	: currentSectionsWithoutDesktopHeadingMargin;
 
-const hasDesktopHeadingMargin = !sectionsWithoutDesktopHeadingMargin.includes(
-	currentSection,
-);
+const hasDesktopHeadingMargin =
+	!sectionsWithoutDesktopHeadingMargin.includes(currentSection);
 
 const desktopInline1OpponentSelectorRules: OpponentSelectorRules = {
 	[headingSelector]: {
