@@ -14,7 +14,7 @@
 		"diff": "cdk diff --path-metadata false --version-reporting false"
 	},
 	"devDependencies": {
-		"@guardian/cdk": "67.3.0",
+		"@guardian/cdk": "67.3.2",
 		"@guardian/tsconfig": "2.0.0",
 		"@types/jest": "30.0.0",
 		"@types/node": "26.6.11",
