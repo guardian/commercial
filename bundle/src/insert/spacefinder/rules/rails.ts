@@ -15,14 +15,14 @@ import {
  */
 const MOST_VIEWED_HEIGHT = 600;
 
-const hasImages = !!window.guardian.config.page.lightboxImages?.images.length;
+const {
+	hasShowcaseMainElement,
+	hasYouTubeAtom: hasVideo,
+	isPaidContent,
+	lightboxImages,
+} = window.guardian.config.page;
 
-const hasVideo = window.guardian.config.page.hasYouTubeAtom;
-
-const isPaidContent = window.guardian.config.page.isPaidContent;
-
-const hasShowcaseMainElement =
-	window.guardian.config.page.hasShowcaseMainElement;
+const hasImages = !!lightboxImages?.images.length;
 
 const minDistanceBetweenRightRailAds = 500;
 

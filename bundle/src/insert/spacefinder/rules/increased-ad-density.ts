@@ -1,3 +1,10 @@
+import {
+	holdbackDefaultMinDistanceBetweenInlineAds,
+	holdbackHighValueMinDistanceBetweenInlineAds,
+	holdbackHighValueSections,
+	isInHoldback,
+} from './holdback';
+
 /**
  * Mechanism for temporarily increasing mobile ad density in specific sections.
  *
@@ -15,10 +22,18 @@ const increasedDensityMinDistanceBetweenInlineAds = 400;
 
 const increasedAdDensitySections: string[] = [];
 
-const isInIncreasedAdDensitySection = increasedAdDensitySections.includes(
+const getMinDistanceBetweenInlineAds = (section: string): number => {
+	if (isInHoldback) {
+		return holdbackHighValueSections.includes(section)
+			? holdbackHighValueMinDistanceBetweenInlineAds
+			: holdbackDefaultMinDistanceBetweenInlineAds;
+	}
+
+	return increasedAdDensitySections.includes(section)
+		? increasedDensityMinDistanceBetweenInlineAds
+		: defaultMinDistanceBetweenInlineAds;
+};
+
+export const minDistanceBetweenInlineAds = getMinDistanceBetweenInlineAds(
 	window.guardian.config.page.section,
 );
-
-export const minDistanceBetweenInlineAds = isInIncreasedAdDensitySection
-	? increasedDensityMinDistanceBetweenInlineAds
-	: defaultMinDistanceBetweenInlineAds;

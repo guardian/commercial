@@ -2,6 +2,7 @@ import type {
 	OpponentSelectorRules,
 	SpacefinderRules,
 } from '../../spacefinder';
+import { holdbackHighValueSections, isInHoldback } from '../holdback';
 import {
 	adSlotContainerSelector,
 	bodySelector,
@@ -21,7 +22,7 @@ const isImmersive = window.guardian.config.page.isImmersive;
  * Kept separate from the mobile ad density mechanism so that desktop
  * behaviour is unaffected by changes to it.
  */
-const sectionsWithoutDesktopHeadingMargin = [
+const currentSectionsWithoutDesktopHeadingMargin = [
 	'business',
 	'environment',
 	'music',
@@ -38,6 +39,11 @@ const sectionsWithoutDesktopHeadingMargin = [
 	'politics',
 	'sport',
 ];
+
+// The holdback keeps the original high value sections' behaviour
+const sectionsWithoutDesktopHeadingMargin = isInHoldback
+	? holdbackHighValueSections
+	: currentSectionsWithoutDesktopHeadingMargin;
 
 const hasDesktopHeadingMargin = !sectionsWithoutDesktopHeadingMargin.includes(
 	window.guardian.config.page.section,
