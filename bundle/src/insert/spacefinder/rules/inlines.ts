@@ -1,9 +1,6 @@
 import { isUserInTestGroup } from '../../../ab-testing';
 import type { OpponentSelectorRules, SpacefinderRules } from '../spacefinder';
-import {
-	isInHighValueSections,
-	isInOriginalHighValueSections,
-} from './high-value-sections';
+import { minDistanceBetweenInlineAds } from './increased-ad-density';
 import {
 	adSlotContainerSelector,
 	bodySelector,
@@ -22,12 +19,37 @@ const isImmersive = window.guardian.config.page.isImmersive;
 
 const isInteractive = window.guardian.config.page.contentType === 'Interactive';
 
-const minDistanceBetweenInlineAds = isInHighValueSections ? 500 : 750;
+/**
+ * Sections that historically had no extra margin above headings.
+ * Kept separate from the mobile ad density mechanism so that desktop
+ * behaviour is unaffected by changes to it.
+ */
+const sectionsWithoutDesktopHeadingMargin = [
+	'business',
+	'environment',
+	'music',
+	'money',
+	'artanddesign',
+	'science',
+	'stage',
+	'travel',
+	'wellness',
+	'games',
+	'commentisfree',
+	'football',
+	'lifeandstyle',
+	'politics',
+	'sport',
+];
+
+const hasDesktopHeadingMargin = !sectionsWithoutDesktopHeadingMargin.includes(
+	window.guardian.config.page.section,
+);
 
 const desktopInline1OpponentSelectorRules: OpponentSelectorRules = {
 	[headingSelector]: {
 		marginBottom: 150, // don't place ads right after a heading
-		marginTop: isInOriginalHighValueSections ? 0 : 190,
+		marginTop: hasDesktopHeadingMargin ? 190 : 0,
 	},
 	[adSlotContainerSelector]: {
 		marginBottom: 500,
