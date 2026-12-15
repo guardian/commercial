@@ -15,7 +15,7 @@ import {
 } from '../selectors';
 import { isInRichLinkTest } from './rich-link-test';
 
-const isImmersive = window.guardian.config.page.isImmersive;
+const { isImmersive, section: currentSection } = window.guardian.config.page;
 
 /**
  * Sections that historically had no extra margin above headings.
@@ -46,7 +46,7 @@ const sectionsWithoutDesktopHeadingMargin = isInHoldback
 	: currentSectionsWithoutDesktopHeadingMargin;
 
 const hasDesktopHeadingMargin = !sectionsWithoutDesktopHeadingMargin.includes(
-	window.guardian.config.page.section,
+	currentSection,
 );
 
 const desktopInline1OpponentSelectorRules: OpponentSelectorRules = {

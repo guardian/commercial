@@ -4,8 +4,8 @@ import { desktopRightRail, interactiveRightRail } from './rails';
 
 export const rules = {
 	desktopInline1,
-	leftColInline1,
 	desktopRightRail,
 	interactiveRightRail,
+	leftColInline1,
 	mobileAndTabletInlines,
 };

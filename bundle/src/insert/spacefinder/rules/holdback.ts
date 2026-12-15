@@ -17,14 +17,19 @@ export const holdbackDefaultMinDistanceBetweenInlineAds = 750;
 export const holdbackHighValueMinDistanceBetweenInlineAds = 500;
 
 export const holdbackHighValueSections = [
-	'business',
-	'environment',
-	'music',
-	'money',
 	'artanddesign',
+	'business',
+	'commentisfree',
+	'environment',
+	'football',
+	'games',
+	'lifeandstyle',
+	'money',
+	'music',
+	'politics',
 	'science',
+	'sport',
 	'stage',
 	'travel',
 	'wellness',
-	'games',
 ];
