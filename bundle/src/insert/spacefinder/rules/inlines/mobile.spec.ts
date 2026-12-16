@@ -3,6 +3,7 @@ import {
 	adSlotContainerRule,
 	asInlineRule,
 	candidate,
+	expandedHighValueSections,
 	findRule,
 	HOLDBACK_CONTROL,
 	HOLDBACK_VARIANT,
@@ -63,16 +64,17 @@ describe('mobileAndTabletInlines', () => {
 		['the holdback variant', [HOLDBACK_VARIANT]],
 		['users in unrelated tests', [RICH_LINKS]],
 	])('for %s', (_name, tests) => {
-		it.each([...originalHighValueSections, ...otherSections])(
-			'requires 500px between ads in section %s',
-			(section) => {
-				const { mobileAndTabletInlines } = loadRules({
-					page: { section },
-					tests,
-				});
-				expectMinDistanceBetweenAds(mobileAndTabletInlines, 500);
-			},
-		);
+		it.each([
+			...originalHighValueSections,
+			...expandedHighValueSections,
+			...otherSections,
+		])('requires 500px between ads in section %s', (section) => {
+			const { mobileAndTabletInlines } = loadRules({
+				page: { section },
+				tests,
+			});
+			expectMinDistanceBetweenAds(mobileAndTabletInlines, 500);
+		});
 	});
 
 	describe('for the holdback control', () => {
@@ -87,7 +89,7 @@ describe('mobileAndTabletInlines', () => {
 			},
 		);
 
-		it.each(otherSections)(
+		it.each([...expandedHighValueSections, ...otherSections])(
 			'keeps the original 750px between ads in section %s',
 			(section) => {
 				const { mobileAndTabletInlines } = loadRules({

@@ -1,5 +1,6 @@
 import {
 	desktopHeadingRule,
+	expandedHighValueSections,
 	HOLDBACK_CONTROL,
 	HOLDBACK_VARIANT,
 	leftColumnRule,
@@ -33,12 +34,27 @@ describe('desktopInline1', () => {
 	});
 
 	describe.each([
-		['everyone outside the holdback', []],
-		['the holdback variant', [HOLDBACK_VARIANT]],
-		['the holdback control', [HOLDBACK_CONTROL]],
-	])('for %s', (_name, tests) => {
-		it.each(originalHighValueSections)(
-			'has no heading marginTop in original high value section %s',
+		[
+			'everyone outside the holdback',
+			[],
+			[...originalHighValueSections, ...expandedHighValueSections],
+			otherSections,
+		],
+		[
+			'the holdback variant',
+			[HOLDBACK_VARIANT],
+			[...originalHighValueSections, ...expandedHighValueSections],
+			otherSections,
+		],
+		[
+			'the holdback control',
+			[HOLDBACK_CONTROL],
+			originalHighValueSections,
+			[...expandedHighValueSections, ...otherSections],
+		],
+	])('for %s', (_name, tests, sectionsWithoutMargin, sectionsWithMargin) => {
+		it.each(sectionsWithoutMargin)(
+			'has no heading marginTop in section %s',
 			(section) => {
 				const { desktopInline1 } = loadRules({
 					page: { section },
@@ -51,8 +67,8 @@ describe('desktopInline1', () => {
 			},
 		);
 
-		it.each(otherSections)(
-			'has a 190 heading marginTop in other section %s',
+		it.each(sectionsWithMargin)(
+			'has a 190 heading marginTop in section %s',
 			(section) => {
 				const { desktopInline1 } = loadRules({
 					page: { section },

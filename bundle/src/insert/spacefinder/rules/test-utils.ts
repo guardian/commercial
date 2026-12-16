@@ -10,19 +10,15 @@ type Options = {
 
 type Rules = (typeof import('.'))['rules'];
 
-export type { Page };
+const HOLDBACK_CONTROL = 'commercial-spacefinder-mobile-ad-density:control';
 
-export const HOLDBACK_CONTROL =
-	'commercial-spacefinder-mobile-ad-density:control';
-
-export const HOLDBACK_VARIANT =
-	'commercial-spacefinder-mobile-ad-density:variant';
+const HOLDBACK_VARIANT = 'commercial-spacefinder-mobile-ad-density:variant';
 
 /**
  * The original high value sections, which the holdback control group must
  * keep treating as high value (500px on mobile, no desktop heading margin).
  */
-export const originalHighValueSections = [
+const originalHighValueSections = [
 	'business',
 	'environment',
 	'music',
@@ -33,6 +29,13 @@ export const originalHighValueSections = [
 	'travel',
 	'wellness',
 	'games',
+];
+
+/**
+ * Sections added to the high value list later on. They have no desktop heading
+ * margin by default, but are not high value for the holdback control group.
+ */
+const expandedHighValueSections = [
 	'commentisfree',
 	'football',
 	'lifeandstyle',
@@ -40,21 +43,15 @@ export const originalHighValueSections = [
 	'sport',
 ];
 
-export const otherSections = [
-	'news',
-	'film',
-	'tv-and-radio',
-	'culture',
-	'world',
-];
+const otherSections = ['news', 'film', 'tv-and-radio', 'culture', 'world'];
 
-export const RICH_LINKS = 'commercial-rich-links:variant';
+const RICH_LINKS = 'commercial-rich-links:variant';
 
 /**
  * The rules read `window.guardian` and AB test state at import time,
  * so each scenario needs a fresh copy of the module.
  */
-export const loadRules = ({ page = {}, tests = [] }: Options = {}): Rules => {
+const loadRules = ({ page = {}, tests = [] }: Options = {}): Rules => {
 	window.guardian = {
 		config: { page: { section: 'news', ...page } },
 	} as unknown as typeof window.guardian;
@@ -72,14 +69,14 @@ export const loadRules = ({ page = {}, tests = [] }: Options = {}): Rules => {
 	return rules;
 };
 
-export const asInlineRule = (rule: ReturnType<typeof findRule>) => {
+const asInlineRule = (rule: ReturnType<typeof findRule>) => {
 	if (rule.isLeftColumnOpponent) {
 		throw new Error('Expected an inline rule, got a left column rule');
 	}
 	return rule;
 };
 
-export const findRule = (
+const findRule = (
 	rules: SpacefinderRules,
 	matcher: (key: string) => boolean,
 ) => {
@@ -90,13 +87,30 @@ export const findRule = (
 	return entry[1];
 };
 
-export const adSlotContainerRule = (rules: SpacefinderRules) =>
+const adSlotContainerRule = (rules: SpacefinderRules) =>
 	asInlineRule(findRule(rules, (key) => key === `.${adSlotContainerClass}`));
 
-export const desktopHeadingRule = (rules: SpacefinderRules) =>
+const desktopHeadingRule = (rules: SpacefinderRules) =>
 	asInlineRule(findRule(rules, (key) => key.includes(':scope > h2')));
 
-export const leftColumnRule = (rules: SpacefinderRules) =>
+const leftColumnRule = (rules: SpacefinderRules) =>
 	findRule(rules, (key) => key.includes('"richLink"'));
 
-export const candidate = (top: number) => ({ top }) as never;
+const candidate = (top: number) => ({ top }) as never;
+
+export {
+	HOLDBACK_CONTROL,
+	HOLDBACK_VARIANT,
+	originalHighValueSections,
+	expandedHighValueSections,
+	otherSections,
+	RICH_LINKS,
+	loadRules,
+	asInlineRule,
+	findRule,
+	adSlotContainerRule,
+	desktopHeadingRule,
+	leftColumnRule,
+	candidate,
+};
+export type { Page };
