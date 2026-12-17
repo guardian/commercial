@@ -2,7 +2,6 @@ import {
 	desktopHeadingRule,
 	expandedHighValueSections,
 	HOLDBACK_CONTROL,
-	HOLDBACK_VARIANT,
 	leftColumnRule,
 	loadRules,
 	originalHighValueSections,
@@ -37,12 +36,6 @@ describe('desktopInline1', () => {
 		[
 			'everyone outside the holdback',
 			[],
-			[...originalHighValueSections, ...expandedHighValueSections],
-			otherSections,
-		],
-		[
-			'the holdback variant',
-			[HOLDBACK_VARIANT],
 			[...originalHighValueSections, ...expandedHighValueSections],
 			otherSections,
 		],

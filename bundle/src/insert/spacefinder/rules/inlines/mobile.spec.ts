@@ -6,7 +6,6 @@ import {
 	expandedHighValueSections,
 	findRule,
 	HOLDBACK_CONTROL,
-	HOLDBACK_VARIANT,
 	leftColumnRule,
 	loadRules,
 	originalHighValueSections,
@@ -61,7 +60,6 @@ describe('mobileAndTabletInlines', () => {
 
 	describe.each([
 		['everyone outside the holdback', []],
-		['the holdback variant', [HOLDBACK_VARIANT]],
 		['users in unrelated tests', [RICH_LINKS]],
 	])('for %s', (_name, tests) => {
 		it.each([

@@ -10,9 +10,7 @@ type Options = {
 
 type Rules = (typeof import('.'))['rules'];
 
-const HOLDBACK_CONTROL = 'commercial-spacefinder-mobile-ad-density:control';
-
-const HOLDBACK_VARIANT = 'commercial-spacefinder-mobile-ad-density:variant';
+const HOLDBACK_CONTROL = 'commercial-spacefinder-mobile-ad-density:holdback';
 
 /**
  * The original high value sections, which the holdback control group must
@@ -98,19 +96,18 @@ const leftColumnRule = (rules: SpacefinderRules) =>
 
 const candidate = (top: number) => ({ top }) as never;
 
+export type { Page };
 export {
-	HOLDBACK_CONTROL,
-	HOLDBACK_VARIANT,
-	originalHighValueSections,
+	adSlotContainerRule,
+	asInlineRule,
+	candidate,
+	desktopHeadingRule,
 	expandedHighValueSections,
+	findRule,
+	HOLDBACK_CONTROL,
+	leftColumnRule,
+	loadRules,
+	originalHighValueSections,
 	otherSections,
 	RICH_LINKS,
-	loadRules,
-	asInlineRule,
-	findRule,
-	adSlotContainerRule,
-	desktopHeadingRule,
-	leftColumnRule,
-	candidate,
 };
-export type { Page };

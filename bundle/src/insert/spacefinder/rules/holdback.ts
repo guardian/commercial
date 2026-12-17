@@ -3,13 +3,13 @@ import { isUserInTestGroup } from '../../../ab-testing';
 /**
  * Holdback for the global 500px mobile inline ad distance rollout.
  *
- * Everyone gets the new default (500px) except users in the `control` group,
+ * Everyone gets the new default (500px) except users in the `holdback` group,
  * who keep the original 750px default. 500px in the original high value sections,
  * and no extra desktop heading margin in those sections.
  */
 export const isInHoldback = isUserInTestGroup(
 	'commercial-spacefinder-mobile-ad-density',
-	'control',
+	'holdback',
 );
 
 export const holdbackDefaultMinDistanceBetweenInlineAds = 750;
