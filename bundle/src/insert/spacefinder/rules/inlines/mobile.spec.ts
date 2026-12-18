@@ -10,7 +10,7 @@ import {
 	loadRules,
 	originalHighValueSections,
 	otherSections,
-	RICH_LINKS,
+	RICH_LINKS_VARIANT,
 } from '../test-utils';
 
 afterEach(() => {
@@ -60,7 +60,7 @@ describe('mobileAndTabletInlines', () => {
 
 	describe.each([
 		['everyone outside the holdback', []],
-		['users in unrelated tests', [RICH_LINKS]],
+		['users in unrelated tests', [RICH_LINKS_VARIANT]],
 	])('for %s', (_name, tests) => {
 		it.each([
 			...originalHighValueSections,
@@ -107,7 +107,8 @@ describe('mobileAndTabletInlines', () => {
 		expect(
 			asInlineRule(
 				leftColumnRule(
-					loadRules({ tests: [RICH_LINKS] }).mobileAndTabletInlines,
+					loadRules({ tests: [RICH_LINKS_VARIANT] })
+						.mobileAndTabletInlines,
 				),
 			).marginTop,
 		).toBe(100);

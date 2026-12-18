@@ -12,6 +12,8 @@ type Rules = (typeof import('.'))['rules'];
 
 const HOLDBACK_CONTROL = 'commercial-spacefinder-mobile-ad-density:holdback';
 
+const HOLDBACK_VARIANT = 'commercial-spacefinder-mobile-ad-density:variant';
+
 /**
  * The original high value sections, which the holdback control group must
  * keep treating as high value (500px on mobile, no desktop heading margin).
@@ -43,7 +45,7 @@ const expandedHighValueSections = [
 
 const otherSections = ['news', 'film', 'tv-and-radio', 'culture', 'world'];
 
-const RICH_LINKS = 'commercial-rich-links:variant';
+const RICH_LINKS_VARIANT = 'commercial-rich-links:variant';
 
 /**
  * The rules read `window.guardian` and AB test state at import time,
@@ -105,9 +107,10 @@ export {
 	expandedHighValueSections,
 	findRule,
 	HOLDBACK_CONTROL,
+	HOLDBACK_VARIANT,
 	leftColumnRule,
 	loadRules,
 	originalHighValueSections,
 	otherSections,
-	RICH_LINKS,
+	RICH_LINKS_VARIANT,
 };

@@ -6,7 +6,7 @@ import {
 	loadRules,
 	originalHighValueSections,
 	otherSections,
-	RICH_LINKS,
+	RICH_LINKS_VARIANT,
 } from '../test-utils';
 
 afterEach(() => {
@@ -91,7 +91,7 @@ describe('leftColInline1', () => {
 	});
 
 	it('treats left column content as a left column opponent in the rich links test', () => {
-		const { leftColInline1 } = loadRules({ tests: [RICH_LINKS] });
+		const { leftColInline1 } = loadRules({ tests: [RICH_LINKS_VARIANT] });
 		expect(leftColumnRule(leftColInline1)).toEqual({
 			isLeftColumnOpponent: true,
 			distanceBetweenTops: 100,

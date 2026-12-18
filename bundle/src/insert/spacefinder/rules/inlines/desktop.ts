@@ -22,7 +22,7 @@ const { isImmersive, section: currentSection } = window.guardian.config.page;
  * Kept separate from the mobile ad density mechanism so that desktop
  * behaviour is unaffected by changes to it.
  */
-const currentSectionsWithoutDesktopHeadingMargin = [
+const currentSectionsWithoutHeadingMargin = [
 	'business',
 	'environment',
 	'music',
@@ -41,17 +41,16 @@ const currentSectionsWithoutDesktopHeadingMargin = [
 ];
 
 // The holdback keeps the original high value sections' behaviour
-const sectionsWithoutDesktopHeadingMargin = isInHoldback
+const sectionsWithoutHeadingMargin = isInHoldback
 	? holdbackHighValueSections
-	: currentSectionsWithoutDesktopHeadingMargin;
+	: currentSectionsWithoutHeadingMargin;
 
-const hasDesktopHeadingMargin =
-	!sectionsWithoutDesktopHeadingMargin.includes(currentSection);
+const hasHeadingMargin = !sectionsWithoutHeadingMargin.includes(currentSection);
 
-const desktopInline1OpponentSelectorRules: OpponentSelectorRules = {
+const inline1OpponentSelectorRules: OpponentSelectorRules = {
 	[headingSelector]: {
 		marginBottom: 150, // don't place ads right after a heading
-		marginTop: hasDesktopHeadingMargin ? 190 : 0,
+		marginTop: hasHeadingMargin ? 190 : 0,
 	},
 	[adSlotContainerSelector]: {
 		marginBottom: 500,
@@ -89,7 +88,7 @@ export const desktopInline1: SpacefinderRules = {
 	candidateSelector,
 	minDistanceFromTop: isImmersive ? 700 : 300,
 	minDistanceFromBottom: 300,
-	opponentSelectorRules: desktopInline1OpponentSelectorRules,
+	opponentSelectorRules: inline1OpponentSelectorRules,
 };
 
 /**
@@ -98,7 +97,7 @@ export const desktopInline1: SpacefinderRules = {
 export const leftColInline1: SpacefinderRules = {
 	...desktopInline1,
 	opponentSelectorRules: {
-		...desktopInline1OpponentSelectorRules,
+		...inline1OpponentSelectorRules,
 		...(isInRichLinkTest
 			? {
 					[leftColumnOpponentSelector]: {

@@ -5,8 +5,8 @@ import type {
 import { minDistanceBetweenInlineAds } from '../increased-ad-density';
 import {
 	adSlotContainerSelector,
+	headingSelector as baseHeadingSelector,
 	bodySelector,
-	headingSelector,
 	horizontalRuleSelector,
 	inlineFullWidthOpponentSelector,
 	inlineOpponentSelector,
@@ -17,15 +17,15 @@ import { isInRichLinkTest } from './rich-link-test';
 
 const isInteractive = window.guardian.config.page.contentType === 'Interactive';
 
-const mobileMinDistanceFromArticleTop = 200;
+const minDistanceFromArticleTop = 200;
 
-const mobileCandidateSelector =
+const candidateSelector =
 	':scope > p, :scope > h2, :scope > [data-spacefinder-type$="NumberedTitleBlockElement"], [data-spacefinder-role="nested"] > p';
 
-const mobileHeadingSelector = `${headingSelector}, :scope > [data-spacefinder-type$="NumberedTitleBlockElement"]`;
+const headingSelector = `${baseHeadingSelector}, :scope > [data-spacefinder-type$="NumberedTitleBlockElement"]`;
 
-const mobileOpponentSelectorRules: OpponentSelectorRules = {
-	[mobileHeadingSelector]: {
+const opponentSelectorRules: OpponentSelectorRules = {
+	[headingSelector]: {
 		marginBottom: 100, // don't place ads right after a heading
 		marginTop: 0,
 	},
@@ -66,8 +66,8 @@ const mobileOpponentSelectorRules: OpponentSelectorRules = {
 	},
 };
 
-const interactiveMobileOpponentSelectorRules: OpponentSelectorRules = {
-	...mobileOpponentSelectorRules,
+const interactiveOpponentSelectorRules: OpponentSelectorRules = {
+	...opponentSelectorRules,
 	// Ensure a reasonable gap around horizontal rules
 	[horizontalRuleSelector]: {
 		marginBottom: 150,
@@ -77,12 +77,12 @@ const interactiveMobileOpponentSelectorRules: OpponentSelectorRules = {
 
 export const mobileAndTabletInlines: SpacefinderRules = {
 	bodySelector,
-	candidateSelector: mobileCandidateSelector,
-	minDistanceFromTop: mobileMinDistanceFromArticleTop,
+	candidateSelector: candidateSelector,
+	minDistanceFromTop: minDistanceFromArticleTop,
 	minDistanceFromBottom: 200,
 	opponentSelectorRules: isInteractive
-		? interactiveMobileOpponentSelectorRules
-		: mobileOpponentSelectorRules,
+		? interactiveOpponentSelectorRules
+		: opponentSelectorRules,
 	/**
 	 * Filter out any candidates that are too close to the last winner
 	 * see https://github.com/guardian/commercial/tree/main/docs/spacefinder#avoiding-other-winning-candidates
@@ -94,7 +94,6 @@ export const mobileAndTabletInlines: SpacefinderRules = {
 		}
 
 		const distanceBetweenAds = candidate.top - lastWinner.top;
-
 		return distanceBetweenAds >= minDistanceBetweenInlineAds;
 	},
 };

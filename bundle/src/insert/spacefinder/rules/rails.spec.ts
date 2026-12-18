@@ -1,10 +1,10 @@
+import type { Page } from './test-utils';
 import {
 	adSlotContainerRule,
 	candidate,
 	findRule,
 	loadRules,
 } from './test-utils';
-import type { Page } from './test-utils';
 
 afterEach(() => {
 	jest.resetModules();
@@ -50,7 +50,7 @@ describe('desktopRightRail', () => {
 		});
 	});
 
-	it('requires 500px beyond a half page ad between winners', () => {
+	it('requires 500px beyond a half page ad (600px) between winners', () => {
 		const { filter } = loadRules().desktopRightRail(false);
 		expect(filter?.(candidate(0), undefined as never)).toBe(true);
 		expect(filter?.(candidate(1100), candidate(0))).toBe(true);
