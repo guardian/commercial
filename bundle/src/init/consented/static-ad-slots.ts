@@ -10,6 +10,7 @@ import { isAdFree } from '../../lib/ad-free';
 import { getCurrentBreakpoint } from '../../lib/detect/detect-breakpoint';
 import { dfpEnv } from '../../lib/dfp/dfp-env';
 import { queueAdvert } from '../../lib/dfp/queue-advert';
+import { removeRightAdForOverlapPrototype } from '../shared/prototype-right-ad-overlap';
 import { setupPrebidOnce } from './prepare-prebid';
 import { removeDisabledSlots } from './remove-slots';
 
@@ -92,6 +93,8 @@ const fillStaticAdvertSlots = async (): Promise<void> => {
 	if (isAdFree()) {
 		return Promise.resolve();
 	}
+
+	await removeRightAdForOverlapPrototype(dfpEnv.adverts.has('dfp-ad--right'));
 
 	const isDCRMobile =
 		window.guardian.config.isDotcomRendering &&
