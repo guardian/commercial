@@ -100,6 +100,24 @@ jest.mock('@guardian/commercial-core/ad-sizes', () => {
 					Array.from(createAdSize(970, 250)),
 				],
 			},
+			'inline': {
+				desktop: [
+					Array.from(createAdSize(300, 250)),
+					Array.from(createAdSize(0, 0)),
+					Array.from(createAdSize(1, 1)),
+					Array.from(createAdSize(2, 2)),
+					Array.from(createAdSize(300, 274)),
+				]
+			},
+			'right': {
+				desktop: [
+					Array.from(createAdSize(300, 250)),
+					Array.from(createAdSize(0, 0)),
+					Array.from(createAdSize(1, 1)),
+					Array.from(createAdSize(2, 2)),
+					Array.from(createAdSize(300, 600)),
+				]
+			},
 		},
 	};
 });
@@ -394,6 +412,170 @@ describe('DFP', () => {
 
 		expect(Object.keys(getAdverts(true)).length).toBe(4);
 	});
+
+	it('should not register right ad if figures elements intersect in right column', async () => {
+		document.body.innerHTML = `
+		<div class="article-body-commercial-selector">
+			<div id="dfp-ad--inline1" data-name="inline1" class="js-ad-slot"></div>
+				<figure data-spacefinder-role="immersive"></figure>
+			</div>
+			<div class="right-col">
+			<gu-island id="MostViewedRightWithAd">
+			<div data-container="most-viewed-right-container">
+				<div id="dfp-ad--right" class="js-ad-slot" data-name="right"></div>
+				<div data-component="geo-most-popular"></div>
+			</div>
+			</gu-island>
+		</div>
+		`;
+		const figureElement = document.querySelector('[data-spacefinder-role="immersive"]')
+		const mostViewedContainer = document.querySelector('[data-container="most-viewed-right-container"]')
+
+		if (!figureElement || !mostViewedContainer) {
+			throw new Error('Test elements not found');
+		}
+
+		jest.spyOn(figureElement, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 0,
+				right: 200,
+				height: 200,
+				width: 200,
+				top: 500,
+				bottom: 700,
+				x: 0,
+				y: 500,
+				toJSON: () => null,
+			}),
+		);
+		jest.spyOn(mostViewedContainer, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 100,
+				right: 200,
+				height: 1600,
+				width: 100,
+				top: 0,
+				bottom: 1600,
+				x: 100,
+				y: 0,
+				toJSON: () => null,
+			}),
+		);
+
+		getCurrentBreakpoint.mockReturnValue('wide');
+		await fillStaticAdvertSlots()
+		expect(dfpEnv.adverts.has('dfp-ad--right')).toBe(false)
+		expect(dfpEnv.adverts.has('dfp-ad--inline1')).toBe(true)
+	})
+
+	it('should register right ad if figures elements do not intersect in right column', async () => {
+		document.body.innerHTML = `
+		<div class="article-body-commercial-selector">
+			<div id="dfp-ad--inline1" data-name="inline1" class="js-ad-slot"></div>
+				<figure data-spacefinder-role="immersive"></figure>
+			</div>
+			<div class="right-col">
+			<gu-island id="MostViewedRightWithAd">
+			<div data-container="most-viewed-right-container">
+				<div id="dfp-ad--right" class="js-ad-slot" data-name="right"></div>
+				<div data-component="geo-most-popular"></div>
+			</div>
+			</gu-island>
+		</div>
+		`;
+		const figureElement = document.querySelector('[data-spacefinder-role="immersive"]')
+		const mostViewedContainer = document.querySelector('[data-container="most-viewed-right-container"]')
+
+		if (!figureElement || !mostViewedContainer) {
+			throw new Error('Test elements not found');
+		}
+
+		jest.spyOn(figureElement, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 0,
+				right: 200,
+				height: 200,
+				width: 200,
+				top: 1650,
+				bottom: 1850,
+				x: 0,
+				y: 1650,
+				toJSON: () => null,
+			}),
+		);
+		jest.spyOn(mostViewedContainer, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 100,
+				right: 200,
+				height: 1600,
+				width: 100,
+				top: 0,
+				bottom: 1600,
+				x: 100,
+				y: 0,
+				toJSON: () => null,
+			}),
+		);
+
+		getCurrentBreakpoint.mockReturnValue('wide');
+		await fillStaticAdvertSlots()
+		expect(dfpEnv.adverts.has('dfp-ad--right')).toBe(true)
+		expect(dfpEnv.adverts.has('dfp-ad--inline1')).toBe(true)
+	})
+	it('should register right ad if figures elements onlyintersect vertically in right column', async () => {
+		document.body.innerHTML = `
+		<div class="article-body-commercial-selector">
+			<div id="dfp-ad--inline1" data-name="inline1" class="js-ad-slot"></div>
+				<figure data-spacefinder-role="immersive"></figure>
+			</div>
+			<div class="right-col">
+			<gu-island id="MostViewedRightWithAd">
+			<div data-container="most-viewed-right-container">
+				<div id="dfp-ad--right" class="js-ad-slot" data-name="right"></div>
+				<div data-component="geo-most-popular"></div>
+			</div>
+			</gu-island>
+		</div>
+		`;
+		const figureElement = document.querySelector('[data-spacefinder-role="immersive"]')
+		const mostViewedContainer = document.querySelector('[data-container="most-viewed-right-container"]')
+
+		if (!figureElement || !mostViewedContainer) {
+			throw new Error('Test elements not found');
+		}
+
+		jest.spyOn(figureElement, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 0,
+				right: 90,
+				height: 200,
+				width: 90,
+				top: 500,
+				bottom: 700,
+				x: 0,
+				y: 500,
+				toJSON: () => null,
+			}),
+		);
+		jest.spyOn(mostViewedContainer, 'getBoundingClientRect').mockImplementationOnce(
+			() => ({
+				left: 100,
+				right: 200,
+				height: 1600,
+				width: 100,
+				top: 0,
+				bottom: 1600,
+				x: 100,
+				y: 0,
+				toJSON: () => null,
+			}),
+		);
+
+		getCurrentBreakpoint.mockReturnValue('wide');
+		await fillStaticAdvertSlots()
+		expect(dfpEnv.adverts.has('dfp-ad--right')).toBe(true)
+		expect(dfpEnv.adverts.has('dfp-ad--inline1')).toBe(true)
+	})
 
 	it('should not get hidden ad slots', async () => {
 		const adSlot = document.querySelector<HTMLElement>('.js-ad-slot');
