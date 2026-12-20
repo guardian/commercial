@@ -85,7 +85,7 @@ const initialise = async (
 				ext: {
 					data: {
 						keywords:
-							window.guardian.config.page.keywords.split(','),
+							window.guardian.config.page.keywords?.split(','),
 					},
 				},
 			},

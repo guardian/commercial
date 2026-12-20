@@ -8,7 +8,7 @@ const comscoreSrc = '//sb.scorecardresearch.com/cs/6035250/beacon.js';
 const comscoreC1 = '2';
 const comscoreC2 = '6035250';
 
-const getGlobals = (keywords: string, section: string): ComscoreGlobals => {
+const getGlobals = (section: string, keywords?: string): ComscoreGlobals => {
 	const globals: ComscoreGlobals = {
 		c1: comscoreC1,
 		c2: comscoreC2,
@@ -29,8 +29,8 @@ const initOnConsent = () => {
 	window._comscore = window._comscore ?? [];
 	window._comscore.push(
 		getGlobals(
-			window.guardian.config.page.keywords,
 			window.guardian.config.page.section,
+			window.guardian.config.page.keywords,
 		),
 	);
 
