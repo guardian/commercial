@@ -17,6 +17,7 @@ window.guardian = {
 			idApiUrl: 'https://idapi.theguardian.com',
 			idUrl: 'https://profile.theguardian.com',
 			pageId: 'uk-politics',
+			ajaxUrl: 'https://api.nextgen.guardianapps.co.uk',
 		},
 		images: {
 			commercial: {},
