@@ -8,7 +8,10 @@ const comscoreSrc = '//sb.scorecardresearch.com/cs/6035250/beacon.js';
 const comscoreC1 = '2';
 const comscoreC2 = '6035250';
 
-const getGlobals = (section: string, keywords?: string): ComscoreGlobals => {
+const getGlobals = (
+	isNetworkFront: boolean,
+	section: string,
+): ComscoreGlobals => {
 	const globals: ComscoreGlobals = {
 		c1: comscoreC1,
 		c2: comscoreC2,
@@ -18,7 +21,7 @@ const getGlobals = (section: string, keywords?: string): ComscoreGlobals => {
 		},
 	};
 
-	if (keywords !== 'Network Front') {
+	if (!isNetworkFront) {
 		globals.comscorekw = section;
 	}
 
@@ -26,12 +29,15 @@ const getGlobals = (section: string, keywords?: string): ComscoreGlobals => {
 };
 
 const initOnConsent = () => {
+	const isNetworkFront = window.guardian.config.page.keywords
+		? window.guardian.config.page.keywords
+				.split(',')
+				.includes('Network Front')
+		: false;
+
 	window._comscore = window._comscore ?? [];
 	window._comscore.push(
-		getGlobals(
-			window.guardian.config.page.section,
-			window.guardian.config.page.keywords,
-		),
+		getGlobals(isNetworkFront, window.guardian.config.page.section),
 	);
 
 	return loadScript(comscoreSrc, { id: 'comscore', async: true });
