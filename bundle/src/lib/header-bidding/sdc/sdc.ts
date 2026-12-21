@@ -84,6 +84,14 @@ const getSdcUrl = (): string => {
 	return window.guardian.config.page.isDev ? SDC_URL_CODE : SDC_URL_PROD;
 };
 
+const getTagIds = (): string[] => {
+	const { nonKeywordTagIds, keywordIds } = window.guardian.config.page;
+	return [
+		...(nonKeywordTagIds ? nonKeywordTagIds.split(',') : []),
+		...keywordIds.split(','),
+	];
+};
+
 const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 	const sdcUrl = getSdcUrl();
 	const hasConsented = await getHasConsented();
@@ -94,7 +102,7 @@ const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 			mvtId: getMvtId(),
 			countryCode: getLocale(),
 			sectionId: window.guardian.config.page.section,
-			tagIds: window.guardian.config.page.keywordIds.split(','),
+			tagIds: getTagIds(),
 			pageId: window.guardian.config.page.pageId,
 			browserId: getBrowserId(hasConsented),
 			isSignedIn: isSignedIn,

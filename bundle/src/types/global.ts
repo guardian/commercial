@@ -138,6 +138,7 @@ interface PageConfig extends CommercialPageConfig {
 	keywordIds: string;
 	keywords: string;
 	lightboxImages?: LightboxImages;
+	nonKeywordTagIds?: string;
 	pageId: string;
 	promotedNewsletter?: Newsletter;
 	publication: string;
