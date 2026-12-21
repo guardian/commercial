@@ -30,28 +30,28 @@ const decideAdditionalSizes = (adSlot: HTMLElement): SizeMapping => {
 	if (contentType === 'LiveBlog' && name?.includes('inline')) {
 		return name === 'inline1'
 			? {
-				mobile: [adSizes.outstreamOzone],
-				phablet: [
-					adSizes.outstreamOzone,
-					adSizes.outstreamDesktop,
-					adSizes.outstreamGoogleDesktop,
-				],
-				desktop: [
-					adSizes.outstreamOzone,
-					adSizes.outstreamDesktop,
-					adSizes.outstreamGoogleDesktop,
-				],
-			}
+					mobile: [adSizes.outstreamOzone],
+					phablet: [
+						adSizes.outstreamOzone,
+						adSizes.outstreamDesktop,
+						adSizes.outstreamGoogleDesktop,
+					],
+					desktop: [
+						adSizes.outstreamOzone,
+						adSizes.outstreamDesktop,
+						adSizes.outstreamGoogleDesktop,
+					],
+				}
 			: {
-				phablet: [
-					adSizes.outstreamDesktop,
-					adSizes.outstreamGoogleDesktop,
-				],
-				desktop: [
-					adSizes.outstreamDesktop,
-					adSizes.outstreamGoogleDesktop,
-				],
-			};
+					phablet: [
+						adSizes.outstreamDesktop,
+						adSizes.outstreamGoogleDesktop,
+					],
+					desktop: [
+						adSizes.outstreamDesktop,
+						adSizes.outstreamGoogleDesktop,
+					],
+				};
 	}
 
 	if (
@@ -67,29 +67,42 @@ const decideAdditionalSizes = (adSlot: HTMLElement): SizeMapping => {
 	return {};
 };
 const hasRightContainerOverlap = (): boolean => {
-	const elementsThatCanAppearInRightColumn = ':scope > [data-spacefinder-role="immersive"], [data-spacefinder-role="fullWidth"], [data-spacefinder-role="nested"] > [data-spacefinder-role="fullWidth"]';
-	const articleBody = document.querySelector('.article-body-commercial-selector');
+	const elementsThatCanAppearInRightColumn =
+		':scope > [data-spacefinder-role="immersive"], [data-spacefinder-role="fullWidth"], [data-spacefinder-role="nested"] > [data-spacefinder-role="fullWidth"]';
+	const articleBody = document.querySelector(
+		'.article-body-commercial-selector',
+	);
 	if (!articleBody) {
 		return false;
 	}
 
-	const candidateElements = Array.from(articleBody.querySelectorAll(elementsThatCanAppearInRightColumn));
-	const candidateRects = candidateElements.map((candidate) => candidate.getBoundingClientRect());
+	const candidateElements = Array.from(
+		articleBody.querySelectorAll(elementsThatCanAppearInRightColumn),
+	);
+	const candidateRects = candidateElements.map((candidate) =>
+		candidate.getBoundingClientRect(),
+	);
 
-	const mostViewedAndAdContainer = document.querySelector('[data-container="most-viewed-right-container"]');
-	const mostViewedAndAdContainerWithRect = mostViewedAndAdContainer?.getBoundingClientRect();
+	const mostViewedAndAdContainer = document.querySelector(
+		'[data-container="most-viewed-right-container"]',
+	);
+	const mostViewedAndAdContainerWithRect =
+		mostViewedAndAdContainer?.getBoundingClientRect();
 
 	if (!mostViewedAndAdContainerWithRect) return false;
 
 	const hasOverlap = candidateRects.some((candidateRect) => {
-		const overlapsVertically = candidateRect.top <= mostViewedAndAdContainerWithRect.bottom && candidateRect.bottom > mostViewedAndAdContainerWithRect.top;
-		const reachesContainerLeft = candidateRect.right >= mostViewedAndAdContainerWithRect.left;
+		const overlapsVertically =
+			candidateRect.top <= mostViewedAndAdContainerWithRect.bottom &&
+			candidateRect.bottom > mostViewedAndAdContainerWithRect.top;
+		const reachesContainerLeft =
+			candidateRect.right >= mostViewedAndAdContainerWithRect.left;
 
 		return overlapsVertically && reachesContainerLeft;
 	});
 
 	return hasOverlap;
-}
+};
 
 /**
  * Static ad slots that were rendered on the page by the server are collected here.
@@ -134,10 +147,10 @@ const fillStaticAdvertSlots = async (): Promise<void> => {
 			(adSlot) => !(isDCRMobile && adSlot.id === 'dfp-ad--top-above-nav'),
 		)
 		.filter((adSlot) => {
-			if (isDCRMobile || (adSlot.id !== 'dfp-ad--right')) {
+			if (isDCRMobile || adSlot.id !== 'dfp-ad--right') {
 				return true;
 			}
-			return !hasRightContainerOverlap()
+			return !hasRightContainerOverlap();
 		})
 		.map((adSlot) => {
 			const additionalSizes = decideAdditionalSizes(adSlot);
