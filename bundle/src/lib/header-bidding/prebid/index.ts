@@ -12,7 +12,6 @@ import { flatten } from 'lodash-es';
 import type { AnalyticsConfig } from 'prebid.js/dist/libraries/analyticsAdapter/AnalyticsAdapter';
 import type { AdUnitDefinition } from 'prebid.js/dist/src/adUnits';
 import type { UserSyncConfig } from 'prebid.js/dist/src/userSync';
-import { isUserInTestGroup } from '../../../ab-testing';
 import type { Advert } from '../../../define/Advert';
 import { getAdvertById } from '../../dfp/get-advert-by-id';
 import {
@@ -272,35 +271,13 @@ const requestBids = async (
 
 	const eventTimer = EventTimer.get();
 
-	const isInFailsafeTestGroupVariantOne = isUserInTestGroup(
-		'commercial-prebid-failsafe-timeout',
-		'variant-one',
-	);
-	const isInFailsafeTestGroupVariantTwo = isUserInTestGroup(
-		'commercial-prebid-failsafe-timeout',
-		'variant-two',
-	);
-	const isInFailsafeTestGroup =
-		isInFailsafeTestGroupVariantOne || isInFailsafeTestGroupVariantTwo;
-
 	// This is a reference rather than a value type so that scoping works correctly.
 	const hasBidsBackHandlerBeenCalled = { value: false };
 
-	if (isInFailsafeTestGroup) {
-		// Variant two of the AB test has a longer failsafe timeout than variant one.
-		const failsafeTimeout = isInFailsafeTestGroupVariantTwo
-			? PREBID_FAILSAFE_TIMEOUT + 1_000
-			: PREBID_FAILSAFE_TIMEOUT;
-
-		// This failsafe timeout is a safety net that invokes bidsBackHandler in case something goes wrong with Prebid.
-		setTimeout(function () {
-			void bidsBackHandler(
-				adUnits,
-				eventTimer,
-				hasBidsBackHandlerBeenCalled,
-			);
-		}, failsafeTimeout);
-	}
+	// This failsafe timeout is a safety net that invokes bidsBackHandler in case something goes wrong with Prebid.
+	setTimeout(function () {
+		void bidsBackHandler(adUnits, eventTimer, hasBidsBackHandlerBeenCalled);
+	}, PREBID_FAILSAFE_TIMEOUT);
 
 	requestQueue = requestQueue.then(
 		() =>
