@@ -98,10 +98,15 @@ const insertScripts = async (
 };
 
 const loadOther = (): Promise<void> => {
-	const isInDoubleVerifyTest = isUserInTestGroup(
-		'commercial-doubleVerify-ad-filter',
-		'variant',
+	const isInDoubleVerifyOnlyTest = isUserInTestGroup(
+		'commercial-holdback-doubleVerify-ias',
+		'doubleverify-only',
 	);
+	const isInIasOnlyTest = isUserInTestGroup(
+		'commercial-holdback-doubleVerify-ias',
+		'ias-only',
+	);
+
 	const advertisingServices: ThirdPartyTag[] = [
 		remarketing({
 			shouldRun: window.guardian.config.switches.remarketing ?? false,
@@ -110,13 +115,15 @@ const loadOther = (): Promise<void> => {
 			shouldRun: window.guardian.config.switches.permutive ?? false,
 		}),
 		ias({
-			shouldRun: window.guardian.config.switches.ias ?? false,
+			shouldRun:
+				(window.guardian.config.switches.ias ?? false) &&
+				!(isInUsa() && isInDoubleVerifyOnlyTest),
 		}),
 		doubleVerify({
 			shouldRun:
 				(window.guardian.config.switches.doubleVerify ?? false) &&
 				isInUsa() &&
-				isInDoubleVerifyTest,
+				!isInIasOnlyTest,
 		}),
 		inizio({ shouldRun: window.guardian.config.switches.inizio ?? false }),
 	].filter((_) => _.shouldRun);

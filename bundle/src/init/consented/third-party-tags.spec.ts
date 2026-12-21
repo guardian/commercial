@@ -200,98 +200,123 @@ describe('third party tags', () => {
 			window.guardian.config.switches = {};
 		});
 
-		it('should load DoubleVerify for a US user in the variant with the switch enabled', async () => {
-			// Arrange: enable the switch, US location and variant membership
-			jest.mocked(isInUsa).mockReturnValue(true);
-			window.guardian.config.switches = {
-				doubleVerify: true,
-			};
-			mockOnConsent({
-				usnat: usnatConsent,
-				canTarget: true,
-				framework: 'usnat',
-			});
-			jest.mocked(isUserInTestGroup).mockReturnValue(true);
+		it.each([
+			{
+				description: 'both vendors for a US user outside the holdbacks',
+				us: true,
+				group: null,
+				iasSwitch: true,
+				doubleVerifySwitch: true,
+				consent: true,
+				expectedIas: true,
+				expectedDoubleVerify: true,
+			},
+			{
+				description: 'only IAS for the IAS-only holdback',
+				us: true,
+				group: 'ias-only',
+				iasSwitch: true,
+				doubleVerifySwitch: true,
+				consent: true,
+				expectedIas: true,
+				expectedDoubleVerify: false,
+			},
+			{
+				description:
+					'only DoubleVerify for the DoubleVerify-only holdback',
+				us: true,
+				group: 'doubleverify-only',
+				iasSwitch: true,
+				doubleVerifySwitch: true,
+				consent: true,
+				expectedIas: false,
+				expectedDoubleVerify: true,
+			},
+			{
+				description: 'IAS but not DoubleVerify outside the US',
+				us: false,
+				group: 'doubleverify-only',
+				iasSwitch: true,
+				doubleVerifySwitch: true,
+				consent: true,
+				expectedIas: true,
+				expectedDoubleVerify: false,
+			},
+			{
+				description: 'no IAS when its switch is disabled',
+				us: true,
+				group: null,
+				iasSwitch: false,
+				doubleVerifySwitch: true,
+				consent: true,
+				expectedIas: false,
+				expectedDoubleVerify: true,
+			},
+			{
+				description: 'no DoubleVerify when its switch is disabled',
+				us: true,
+				group: null,
+				iasSwitch: true,
+				doubleVerifySwitch: false,
+				consent: true,
+				expectedIas: true,
+				expectedDoubleVerify: false,
+			},
+			{
+				description: 'no IAS without consent',
+				us: true,
+				group: null,
+				iasSwitch: true,
+				doubleVerifySwitch: true,
+				consent: false,
+				expectedIas: false,
+				expectedDoubleVerify: true,
+			},
+		])(
+			'loads $description',
+			async ({
+				us,
+				group,
+				iasSwitch,
+				doubleVerifySwitch,
+				consent,
+				expectedIas,
+				expectedDoubleVerify,
+			}) => {
+				jest.mocked(isInUsa).mockReturnValue(us);
+				jest.mocked(isUserInTestGroup).mockImplementation(
+					(testId, variantId) =>
+						testId === 'commercial-holdback-doubleVerify-ias' &&
+						variantId === group,
+				);
+				window.guardian.config.switches = {
+					ias: iasSwitch,
+					doubleVerify: doubleVerifySwitch,
+				};
+				mockOnConsent({
+					usnat: usnatConsent,
+					canTarget: true,
+					framework: 'usnat',
+				});
+				jest.mocked(getConsentFor).mockReturnValue(consent);
 
-			// Act: call _.loadOther()
-			await _.loadOther();
-			// Assert: check that the DV script was inserted
-			const scriptsArray = Array.from(document.scripts).map(
-				(script) => script.src,
-			);
-			expect(scriptsArray).toContain(
-				'http://pub.dv.tech/dvtag/27703429/DV2380005/pub.js',
-			);
-		});
-		it('should not load DoubleVerify for a US user in the variant with the switch disabled', async () => {
-			// Arrange: enable the switch, US location and variant membership
-			jest.mocked(isInUsa).mockReturnValue(true);
-			window.guardian.config.switches = {
-				doubleVerify: false,
-			};
-			mockOnConsent({
-				usnat: usnatConsent,
-				canTarget: true,
-				framework: 'usnat',
-			});
-			jest.mocked(isUserInTestGroup).mockReturnValue(true);
+				await _.loadOther();
 
-			// Act: call _.loadOther()
-			await _.loadOther();
-			// Assert: check that the DV script was inserted
-			const scriptsArray = Array.from(document.scripts).map(
-				(script) => script.src,
-			);
-			expect(scriptsArray).not.toContain(
-				'http://pub.dv.tech/dvtag/27703429/DV2380005/pub.js',
-			);
-		});
-		it('should not load DoubleVerify for a non US user in the variant with the switch enabled', async () => {
-			// Arrange: enable the switch, US location and variant membership
-			jest.mocked(isInUsa).mockReturnValue(false);
-			window.guardian.config.switches = {
-				doubleVerify: true,
-			};
-			mockOnConsent({
-				usnat: usnatConsent,
-				canTarget: true,
-				framework: 'usnat',
-			});
-			jest.mocked(isUserInTestGroup).mockReturnValue(true);
-
-			// Act: call _.loadOther()
-			await _.loadOther();
-			// Assert: check that the DV script was inserted
-			const scriptsArray = Array.from(document.scripts).map(
-				(script) => script.src,
-			);
-			expect(scriptsArray).not.toContain(
-				'http://pub.dv.tech/dvtag/27703429/DV2380005/pub.js',
-			);
-		});
-		it('should not load DoubleVerify for a US not in the variant with the switch enabled', async () => {
-			// Arrange: enable the switch, US location and variant membership
-			jest.mocked(isInUsa).mockReturnValue(true);
-			window.guardian.config.switches = {
-				doubleVerify: true,
-			};
-			mockOnConsent({
-				usnat: usnatConsent,
-				canTarget: true,
-				framework: 'usnat',
-			});
-			jest.mocked(isUserInTestGroup).mockReturnValue(false);
-
-			// Act: call _.loadOther()
-			await _.loadOther();
-			// Assert: check that the DV script was inserted
-			const scriptsArray = Array.from(document.scripts).map(
-				(script) => script.src,
-			);
-			expect(scriptsArray).not.toContain(
-				'http://pub.dv.tech/dvtag/27703429/DV2380005/pub.js',
-			);
-		});
+				const scripts = Array.from(document.scripts).map(
+					(script) => script.src,
+				);
+				expect(
+					scripts.includes(
+						'http://cdn.adsafeprotected.com/iasPET.1.js',
+					),
+				).toBe(expectedIas);
+				expect(
+					scripts.includes(
+						'http://pub.dv.tech/dvtag/27703429/DV2380005/pub.js',
+					),
+				).toBe(expectedDoubleVerify);
+			},
+		);
 	});
 
 	describe('insertScripts', () => {
