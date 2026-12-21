@@ -86,7 +86,10 @@ const getSdcUrl = (): string => {
 
 const getTagIds = (): string[] => {
 	const { nonKeywordTagIds, keywordIds } = window.guardian.config.page;
-	return [...(nonKeywordTagIds ?? '').split(','), ...keywordIds.split(',')];
+	return [
+		...(nonKeywordTagIds ? nonKeywordTagIds.split(',') : []),
+		...keywordIds.split(','),
+	];
 };
 
 const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
