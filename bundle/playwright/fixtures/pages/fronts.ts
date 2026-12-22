@@ -9,6 +9,7 @@ const fronts = [
 const tagPages = [
 	{ path: '/TagPage/https://www.theguardian.com/tone/recipes/all' },
 	{ path: '/TagPage/https://www.theguardian.com/sport/rugby-union' },
+	{ path: '/TagPage/https://www.theguardian.com/tone/minutebyminute' },
 ] as const satisfies GuPage[];
 
 const frontWithPageSkin = {

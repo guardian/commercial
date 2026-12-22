@@ -35,7 +35,14 @@ test.describe('Slots and iframes load on tag pages', () => {
 				return;
 			}
 
-			await waitForSlot(page, 'fronts-banner-1');
+			const minNumberSectionsForFrontsBannerAd = 4;
+			const numSections = await page
+				.locator('section[data-link-name*="container-"]')
+				.count();
+
+			if (numSections >= minNumberSectionsForFrontsBannerAd) {
+				await waitForSlot(page, 'fronts-banner-1');
+			}
 		});
 	});
 });

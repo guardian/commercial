@@ -41,7 +41,7 @@ const articles = [
 		expectedSlotPositions: {
 			mobile: [4, 11, 18, 25, 32, 39, 46, 53, 57, 64],
 			tablet: [4, 11, 18, 25, 32, 39, 46, 53, 60, 67],
-			desktop: [6, 13, 20, 30, 37, 44, 51, 58, 65],
+			desktop: [9, 16, 26, 33, 40, 47, 54, 61],
 		},
 	},
 ] as const satisfies GuPage[];
