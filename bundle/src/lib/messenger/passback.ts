@@ -158,7 +158,6 @@ const initPassbackMessage = (register: RegisterListener): void => {
 
 			const iFrameContainer =
 				iframe.closest<HTMLDivElement>('.ad-slot__content');
-
 			if (!iFrameContainer) {
 				log(
 					'commercial',
@@ -302,25 +301,26 @@ const initPassbackMessage = (register: RegisterListener): void => {
 							event: googletag.events.SlotRenderEndedEvent,
 						) {
 							const slotId = event.slot.getSlotElementId();
-							if (slotId === passbackElement.id) {
-								const size = event.size;
-								if (Array.isArray(size) && size[1]) {
-									const adHeight = size[1];
+							const adHeight = event.size?.[1];
+
+							if (
+								slotId === passbackElement.id &&
+								typeof adHeight === 'number' &&
+								adHeight > 0
+							) {
+								void fastdom.measure(() => {
+									const slotHeight = `${
+										getCurrentBreakpoint() === 'mobile'
+											? adHeight
+											: outstreamHeightDesktop
+									}px`;
+
 									log(
 										'commercial',
-										`Passback: ad height is ${adHeight}`,
+										`Passback: Ad height is ${adHeight}. Slot height is ${slotHeight}. Setting height of passback slot to ${slotHeight}`,
 									);
-									void fastdom.mutate(() => {
-										const slotHeight = `${
-											(getCurrentBreakpoint() === 'mobile'
-												? adHeight
-												: outstreamHeightDesktop) +
-											AD_LABEL_HEIGHT
-										}px`;
-										log(
-											'commercial',
-											`Passback: setting height of passback slot to ${slotHeight}`,
-										);
+
+									return fastdom.mutate(() => {
 										slotElement.style.height = slotHeight;
 
 										/**
@@ -344,7 +344,7 @@ const initPassbackMessage = (register: RegisterListener): void => {
 										iFrameContainer.style.height =
 											slotHeight;
 									});
-								}
+								});
 							}
 						},
 					);
