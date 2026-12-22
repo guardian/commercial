@@ -18,6 +18,7 @@ const MOST_VIEWED_HEIGHT = 600;
 const {
 	hasShowcaseMainElement,
 	hasYouTubeAtom: hasVideo,
+	isImmersive,
 	isPaidContent,
 	lightboxImages,
 } = window.guardian.config.page;
@@ -39,6 +40,10 @@ const desktopRightRailMinAbove = (isConsentless: boolean) => {
 
 	if (hasShowcaseMainElement || (!hasImages && hasVideo)) {
 		return base + 250;
+	}
+
+	if (isImmersive) {
+		return base + 200;
 	}
 
 	return base;
