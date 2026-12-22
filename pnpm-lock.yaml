@@ -401,8 +401,8 @@ importers:
   cdk:
     devDependencies:
       '@guardian/cdk':
-        specifier: 67.3.2
-        version: 67.3.2(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)
+        specifier: 67.3.4
+        version: 67.3.4(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)
       '@guardian/tsconfig':
         specifier: 2.0.0
         version: 2.0.0
@@ -1950,8 +1950,8 @@ packages:
       browserslist: ^4.28.9
       tslib: ^2.8.1
 
-  '@guardian/cdk@67.3.2':
-    resolution: {integrity: sha512-FuzKeR6Q/G+rnXR8ppzPc5PHBkhlnQxYJhpm2Bavvbcdw/KZo/BQTVCS7sNkLHsqL/SWhAW96cnxM7/rul5L1Q==}
+  '@guardian/cdk@67.3.4':
+    resolution: {integrity: sha512-L+svOXj3NeiscpM0RmNki5WQ+10QpbBUgDMXShJxDk9M/bqCrHyqoNS3qT6Jz4wHjiGWque4SUW5L+DweeRjUQ==}
     hasBin: true
     peerDependencies:
       aws-cdk: ^2.1135.0
@@ -8663,7 +8663,7 @@ snapshots:
       browserslist: 4.29.6
       tslib: 2.8.1
 
-  '@guardian/cdk@67.3.2(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)':
+  '@guardian/cdk@67.3.4(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)':
     dependencies:
       '@aws-sdk/client-ec2': 3.1177.0
       '@aws-sdk/client-ssm': 3.1177.0
