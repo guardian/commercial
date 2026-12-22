@@ -136,7 +136,7 @@ interface PageConfig extends CommercialPageConfig {
 	isSensitive: boolean;
 	isMinuteArticle: boolean;
 	keywordIds: string;
-	keywords: string;
+	keywords?: string;
 	lightboxImages?: LightboxImages;
 	nonKeywordTagIds?: string;
 	pageId: string;
