@@ -65,6 +65,12 @@ jobs:
       - name: Build package
         run: pnpm build:bundle
 
+      - name: Build core
+        run: pnpm build:core
+
+      - name: Check bundle and core syntax against browserslist
+        run: pnpm check:browserslist
+
       - name: Save build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -97,7 +103,7 @@ jobs:
           path: bundle/dist
 
       - name: Riff-Raff Upload
-        uses: guardian/actions-riff-raff@9b7f9fe778957e6dc3ef4ab70fec015119ccba83 # v4.3.7
+        uses: guardian/actions-riff-raff@7db4b72a5d53eae74cf3699f3e67fd085d3ba8c7 # v4.3.8
         with:
           roleArn: ${{ secrets.GU_RIFF_RAFF_ROLE_ARN }}
           githubToken: ${{ secrets.GITHUB_TOKEN }}

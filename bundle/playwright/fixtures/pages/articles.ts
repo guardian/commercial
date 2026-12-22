@@ -39,8 +39,14 @@ const articles = [
 		path: '/Article/https://www.theguardian.com/culture/2024/feb/08/say-it-with-a-kiss-the-20-greatest-smooches-on-film-ranked',
 		name: 'inlineSlots',
 		expectedSlotPositions: {
-			mobile: [4, 11, 18, 25, 32, 39, 46, 53, 57, 64],
-			tablet: [4, 11, 18, 25, 32, 39, 46, 53, 60, 67],
+			mobile: [
+				4, 8, 12, 16, 20, 27, 31, 35, 39, 43, 47, 51, 55, 59, 63, 67,
+				71, 75,
+			],
+			tablet: [
+				4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64,
+				68, 72, 76,
+			],
 			desktop: [9, 16, 26, 33, 40, 47, 54, 61],
 		},
 	},

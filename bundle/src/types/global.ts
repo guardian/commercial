@@ -136,8 +136,9 @@ interface PageConfig extends CommercialPageConfig {
 	isSensitive: boolean;
 	isMinuteArticle: boolean;
 	keywordIds: string;
-	keywords: string;
+	keywords?: string;
 	lightboxImages?: LightboxImages;
+	nonKeywordTagIds?: string;
 	pageId: string;
 	promotedNewsletter?: Newsletter;
 	publication: string;
@@ -324,8 +325,6 @@ interface Guardian extends CoreGuardian {
 	ophan?: Ophan;
 	config: Config;
 	queue: Array<() => Promise<void>>;
-	mustardCut?: boolean;
-	polyfilled?: boolean;
 	adBlockers: AdBlockers;
 	css: { onLoad: () => void; loaded: boolean };
 	articleCounts?: ArticleCounts;
@@ -437,23 +436,23 @@ declare global {
 export type {
 	A9AdUnitInterface,
 	BoostGaUserTimingFidelityMetrics,
-	ConfiantCallback,
 	ComscoreGlobals,
-	DfpEnv,
+	ConfiantCallback,
 	Config,
+	CustomIdTokenClaims,
+	DfpEnv,
 	Edition,
+	FetchBidResponse,
 	GoogleTimingEvent,
+	Newsletter,
 	Ophan,
 	OptOutFilledCallback,
 	PageConfig,
 	Permutive,
 	PrebidIndexSite,
-	UserConfig,
 	ServerSideABTest,
 	Stage,
 	TagAttribute,
 	ThirdPartyTag,
-	CustomIdTokenClaims,
-	FetchBidResponse,
-	Newsletter,
+	UserConfig,
 };

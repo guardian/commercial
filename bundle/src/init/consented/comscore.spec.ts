@@ -166,31 +166,27 @@ describe('setupComscore', () => {
 describe('comscore getGlobals', () => {
 	it('return an object with the c1 and c2 properties correctly set when called with "Network Front" as keywords', () => {
 		const expectedGlobals = { c1: _.comscoreC1, c2: _.comscoreC2 };
-		expect(_.getGlobals('Network Front', 'uk')).toMatchObject(
-			expectedGlobals,
-		);
+		expect(_.getGlobals(true, 'uk')).toMatchObject(expectedGlobals);
 	});
 
 	it('return an object with the c1 and c2 properties correctly set when called with non-"Network Front" as keywords', () => {
 		const expectedGlobals = { c1: _.comscoreC1, c2: _.comscoreC2 };
-		expect(_.getGlobals('', '')).toMatchObject(expectedGlobals);
+		expect(_.getGlobals(false, '')).toMatchObject(expectedGlobals);
 	});
 
 	it('returns an object with no comscorekw variable set when called with "Network Front" as keywords', () => {
-		const comscoreGlobals = Object.keys(
-			_.getGlobals('Network Front', 'tv-and-radio'),
-		);
+		const comscoreGlobals = Object.keys(_.getGlobals(true, 'tv-and-radio'));
 		expect(comscoreGlobals).not.toContain('comscorekw');
 	});
 
 	it('returns an object with the correct comscorekw variable set when called with non-"Network Front" as keywords', () => {
-		expect(_.getGlobals('', 'tv-and-radio')).toMatchObject({
+		expect(_.getGlobals(false, 'tv-and-radio')).toMatchObject({
 			comscorekw: 'tv-and-radio',
 		});
 	});
 
 	it('returns an object with the correct cs_ucfr variable set when called with consent sate as true', () => {
-		expect(_.getGlobals('', '')).toMatchObject({
+		expect(_.getGlobals(false, '')).toMatchObject({
 			cs_ucfr: '1',
 		});
 	});

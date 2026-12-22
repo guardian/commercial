@@ -21,11 +21,7 @@ const commercialModules = [
 ];
 
 const bootCommercialWhenReady = () => {
-	if (!!window.guardian.mustardCut || !!window.guardian.polyfilled) {
-		void bootCommercial(commercialModules);
-	} else {
-		window.guardian.queue.push(() => bootCommercial(commercialModules));
-	}
+	void bootCommercial(commercialModules);
 };
 
 export { bootCommercialWhenReady };

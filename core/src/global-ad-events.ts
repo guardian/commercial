@@ -7,7 +7,7 @@
 let globalAdEvents: EventTarget | undefined;
 try {
 	globalAdEvents = new EventTarget();
-} catch {
+} catch (_e: unknown) {
 	// EventTarget is not supported
 }
 

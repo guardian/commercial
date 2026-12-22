@@ -2,13 +2,9 @@ import { memoize } from 'lodash-es';
 import { reportError } from '../error/report-error';
 
 export const fetchNonRefreshableLineItemIds = async (): Promise<number[]> => {
-	// When the env is CODE or local, use the CODE env's non-refreshable line items file
-	const { host, isProd } = window.guardian.config.page;
-	const fileHost = isProd ? host : 'https://m.code.dev-theguardian.com';
-
 	const fileLocation = new URL(
 		'/commercial/non-refreshable-line-items.json',
-		fileHost,
+		window.guardian.config.page.ajaxUrl,
 	);
 
 	const response = await fetch(fileLocation.toString());

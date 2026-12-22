@@ -2,7 +2,8 @@
 	"extends": "./tsconfig.json",
 	"exclude": ["./src/**/*.test.ts", "./src/**/*.spec.ts"],
 	"compilerOptions": {
-		"noEmit": false
+		"noEmit": false,
+		"target": "ES2018"
 	},
 	"tsc-alias": {
 		"resolveFullPaths": true

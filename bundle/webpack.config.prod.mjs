@@ -30,6 +30,16 @@ export default merge(config, {
 	],
 	optimization: {
 		minimize: true,
-		minimizer: [new TerserPlugin()],
+		minimizer: [
+			new TerserPlugin({
+				terserOptions: {
+					// Stop Terser introducing syntax (e.g. `??`) newer than our
+					// lowest browserslist target (iOS Safari 12.2) can parse
+					ecma: 2018,
+					compress: { ecma: 2018 },
+					output: { ecma: 2018 },
+				},
+			}),
+		],
 	},
 });

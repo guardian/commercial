@@ -25,11 +25,12 @@ type QueryStringMap = Record<
 >;
 
 const queryStringToUrlVars = memoize((queryString: string): QueryStringMap =>
-	Array.from(new URLSearchParams(queryString).entries()) // polyfill.io guarantees URLSearchParams
-		.reduce<QueryStringMap>((acc, [key, value]) => {
-			acc[key] = value === '' ? true : value;
-			return acc;
-		}, {}),
+	Array.from(
+		new URLSearchParams(queryString).entries(),
+	).reduce<QueryStringMap>((acc, [key, value]) => {
+		acc[key] = value === '' ? true : value;
+		return acc;
+	}, {}),
 );
 
 /**

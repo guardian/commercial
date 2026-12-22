@@ -1,7 +1,8 @@
+import * as constants from './constants';
+
 export { isAdBlockInUse } from './detect-ad-blocker';
 export { EventTimer } from './event-timer';
 export { adSizes } from './ad-sizes';
-export * as constants from './constants';
 export {
 	bypassCommercialMetricsSampling,
 	initCommercialMetrics,
@@ -20,3 +21,4 @@ export type {
 	AdsConfigUSNATorAus,
 	AdsConfigTCFV2,
 } from './types';
+export { constants };

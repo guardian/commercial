@@ -35,6 +35,7 @@ test.describe('Slots and iframes load on tag pages', () => {
 				return;
 			}
 
+			// If there are three or fewer content sections on the page, there is not enough content to display the fronts-banner ad.
 			const minNumberSectionsForFrontsBannerAd = 4;
 			const numSections = await page
 				.locator('section[data-link-name*="container-"]')

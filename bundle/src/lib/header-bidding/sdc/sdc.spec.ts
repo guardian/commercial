@@ -34,12 +34,25 @@ const props = {
 	tracking: { uuid: mockUUID },
 } as unknown as Inline1Props;
 
+const articlePath = '/news/test-article';
+const ophanPageId = 'test-page-view-id';
+
+const enrichedProps = {
+	...props,
+	tracking: {
+		...props.tracking,
+		ophanPageId,
+		platformId: 'GUARDIAN_WEB',
+		referrerUrl: window.location.origin + articlePath,
+	},
+};
+
 const bidResponse = {
 	ok: true,
 	json: () =>
 		Promise.resolve({
 			data: {
-				module: { name: 'inline1', props },
+				module: { name: 'inline1', props: enrichedProps },
 				meta: {},
 				bid: '0.01',
 			},
@@ -86,9 +99,16 @@ describe('sdc', () => {
 					keywordIds: 'a,b',
 					pageId: 'some/page',
 					promotedNewsletter: undefined,
+					nonKeywordTagIds: 'c,d',
+				},
+				ophan: {
+					...originalGuardian.config.ophan,
+					pageViewId: ophanPageId,
 				},
 			},
 		};
+
+		window.history.replaceState(null, '', articlePath);
 
 		slot = document.createElement('div');
 		slot.id = 'dfp-ad--inline1';
@@ -118,13 +138,13 @@ describe('sdc', () => {
 			['?preview-inline1=Testname%3Avariantname', 'Testname:variantname'],
 			['?preview-inline1=', ''],
 		])('previews through GAM with query %s', async (query, selection) => {
-			window.history.replaceState(null, '', `/${query}`);
+			window.history.replaceState(null, '', `${articlePath}${query}`);
 			mockFetch.mockResolvedValue({
 				ok: true,
 				json: () =>
 					Promise.resolve({
 						data: {
-							module: { name: 'inline1', props },
+							module: { name: 'inline1', props: enrichedProps },
 							meta: { uuid: mockUUID },
 							bid: 0.12,
 						},
@@ -153,8 +173,11 @@ describe('sdc', () => {
 
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { bid: 0.12, props, slotId: 'dfp-ad--inline1' },
+				inline1: { props: enrichedProps, slotId: 'dfp-ad--inline1' },
 			});
+			expect(
+				(onRender.mock.calls[0] as [CustomEvent<unknown>])[0].detail,
+			).toEqual({ props: enrichedProps });
 		});
 
 		it.each(['empty', 'failed'])(
@@ -335,7 +358,7 @@ describe('sdc', () => {
 				mvtId: 0,
 				countryCode: 'GB',
 				sectionId: 'news',
-				tagIds: ['a', 'b'],
+				tagIds: ['c', 'd', 'a', 'b'],
 				pageId: 'some/page',
 				isSignedIn: false,
 				hasConsented: true,
@@ -373,7 +396,7 @@ describe('sdc', () => {
 			];
 			storage.local.set('gu.inline1.views', viewLog);
 			mockFetch.mockResolvedValue(bidResponse);
-			document.cookie = 'gu_hide_support_messaging=true';
+			document.cookie = 'gu_hide_support_messaging=true; Path=/';
 
 			await sdc.requestBids(advert);
 
@@ -390,7 +413,7 @@ describe('sdc', () => {
 				mvtId: 0,
 				countryCode: 'GB',
 				sectionId: 'news',
-				tagIds: ['a', 'b'],
+				tagIds: ['c', 'd', 'a', 'b'],
 				pageId: 'some/page',
 				isSignedIn: false,
 				hasConsented: true,
@@ -422,7 +445,7 @@ describe('sdc', () => {
 				mvtId: 0,
 				countryCode: 'GB',
 				sectionId: 'news',
-				tagIds: ['a', 'b'],
+				tagIds: ['c', 'd', 'a', 'b'],
 				pageId: 'some/page',
 				isSignedIn: false,
 				hasConsented: true,
@@ -458,7 +481,7 @@ describe('sdc', () => {
 				mvtId: 0,
 				countryCode: 'GB',
 				sectionId: 'news',
-				tagIds: ['a', 'b'],
+				tagIds: ['c', 'd', 'a', 'b'],
 				pageId: 'some/page',
 				isSignedIn: true,
 				hasConsented: true,
@@ -499,7 +522,7 @@ describe('sdc', () => {
 				mvtId: 0,
 				countryCode: 'GB',
 				sectionId: 'news',
-				tagIds: ['a', 'b'],
+				tagIds: ['c', 'd', 'a', 'b'],
 				pageId: 'some/page',
 				isSignedIn: true,
 				hasConsented: true,
@@ -513,7 +536,7 @@ describe('sdc', () => {
 				json: () =>
 					Promise.resolve({
 						data: {
-							module: { name: 'inline1', props },
+							module: { name: 'inline1', props: enrichedProps },
 							meta: { uuid: mockUUID },
 							bid: '0.01',
 						},
@@ -551,12 +574,16 @@ describe('sdc', () => {
 			await sdc.onCreativeRender({ id: mockUUID });
 
 			expect(window.guardian.commercial?.sdc).toEqual({
-				inline1: { props, slotId: 'dfp-ad--inline1', bid: '0.01' },
+				inline1: {
+					props: enrichedProps,
+					slotId: 'dfp-ad--inline1',
+					bid: '0.01',
+				},
 			});
 			expect(onRender).toHaveBeenCalledTimes(1);
 			expect(
 				(onRender.mock.calls[0] as [CustomEvent<unknown>])[0].detail,
-			).toEqual({ props, bid: '0.01' });
+			).toEqual({ props: enrichedProps, bid: '0.01' });
 		});
 
 		it('returns null and does nothing when no bid was requested', async () => {

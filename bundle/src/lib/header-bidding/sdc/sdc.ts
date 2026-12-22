@@ -84,6 +84,14 @@ const getSdcUrl = (): string => {
 	return window.guardian.config.page.isDev ? SDC_URL_CODE : SDC_URL_PROD;
 };
 
+const getTagIds = (): string[] => {
+	const { nonKeywordTagIds, keywordIds } = window.guardian.config.page;
+	return [
+		...(nonKeywordTagIds ? nonKeywordTagIds.split(',') : []),
+		...keywordIds.split(','),
+	];
+};
+
 const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 	const sdcUrl = getSdcUrl();
 	const hasConsented = await getHasConsented();
@@ -94,7 +102,7 @@ const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 			mvtId: getMvtId(),
 			countryCode: getLocale(),
 			sectionId: window.guardian.config.page.section,
-			tagIds: window.guardian.config.page.keywordIds.split(','),
+			tagIds: getTagIds(),
 			pageId: window.guardian.config.page.pageId,
 			browserId: getBrowserId(hasConsented),
 			isSignedIn: isSignedIn,
@@ -123,17 +131,15 @@ const fetchBid = async (): Promise<ModuleDataResponse<Inline1Props>> => {
 const setSlotTargeting = (
 	advert: Advert,
 	responseData: ModuleDataResponse<Inline1Props>['data'],
+	bid?: string,
 ): void => {
 	if (responseData) {
-		const isPreview = isInline1Preview();
-
 		// Set targeting on slot
 		advert.slot.setConfig({
 			targeting: {
 				// SDC always returns a uuid for inline1, though it's optional in the model
 				nba_id: responseData.meta.uuid ?? '',
-				// We don't send the bid amount for the preview functionality
-				...(!isPreview ? { nba_pb: responseData.bid ?? '' } : {}),
+				...(bid ? { nba_pb: bid } : {}),
 			},
 		});
 	}
@@ -168,10 +174,15 @@ const requestBids = async (advert: Advert): Promise<void> => {
 	bidPromise = withTimeout(fetchBid(), SDC_TIMEOUT_IN_MILLIS)
 		.then((response) => {
 			if (response.data) {
-				setSlotTargeting(advert, response.data);
+				// Do not send bid amount to GAM or Ophan when the preview feature is used
+				const bid =
+					!isInline1Preview() && response.data.bid
+						? response.data.bid
+						: undefined;
+				setSlotTargeting(advert, response.data, bid);
 				return {
 					props: response.data.module.props,
-					bid: response.data.bid,
+					...(bid ? { bid } : {}),
 				};
 			}
 			return null;
@@ -209,7 +220,20 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	if (!sdcProps) {
 		return;
 	}
-	const { props, bid } = sdcProps;
+	const { props } = sdcProps;
+
+	const enrichedProps: SdcInline1Props = {
+		...sdcProps,
+		props: {
+			...props,
+			tracking: {
+				...props.tracking,
+				ophanPageId: window.guardian.config.ophan.pageViewId,
+				platformId: 'GUARDIAN_WEB',
+				referrerUrl: window.location.origin + window.location.pathname,
+			},
+		},
+	};
 
 	// Check if the ID returned from the creative matches the intended ID of the campaign
 	if (props.tracking.uuid !== event.id) {
@@ -224,11 +248,11 @@ const onCreativeRender = async (event: unknown = {}): Promise<void> => {
 	const adSlotNode = document.getElementById(slotId);
 	// Set on the window as well as dispatching, in case DCR's listener isn't ready yet
 	(window.guardian.commercial ??= {}).sdc = {
-		inline1: { props, slotId, ...(bid ? { bid: bid } : {}) },
+		inline1: { ...enrichedProps, slotId },
 	};
 	adSlotNode?.dispatchEvent(
 		new CustomEvent('commercial.sdc-render', {
-			detail: { props, bid },
+			detail: enrichedProps,
 			bubbles: true,
 		}),
 	);
@@ -239,6 +263,8 @@ export const sdc = {
 	requestBids,
 	onCreativeRender,
 };
+
+export type { ModuleDataResponse };
 
 // For testing
 export const _ = {
