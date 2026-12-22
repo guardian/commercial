@@ -1,5 +1,11 @@
 # @guardian/commercial-core
 
+## 36.0.1
+
+### Patch Changes
+
+- 8127a5b: keywords property on PageConfig is now optional
+
 ## 36.0.0
 
 ### Major Changes
