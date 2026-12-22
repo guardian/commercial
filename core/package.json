@@ -55,13 +55,13 @@
 	"devDependencies": {
 		"@guardian/ophan-tracker-js": "5.6.2",
 		"@types/jest": "30.0.0",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"jest": "30.5.2",
 		"jest-environment-jsdom": "30.5.2",
 		"jest-environment-jsdom-global": "4.0.0",
 		"ts-jest": "29.4.15",
 		"tsc-alias": "1.9.12",
-		"type-fest": "5.10.0",
+		"type-fest": "6.0.3",
 		"typescript": "6.0.3"
 	},
 	"publishConfig": {
