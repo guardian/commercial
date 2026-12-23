@@ -168,10 +168,7 @@ const SDC_TIMEOUT_IN_MILLIS = 1500;
 
 const requestBids = async (advert: Advert): Promise<void> => {
 	const eventTimer = EventTimer.get();
-	eventTimer.mark(
-		'sdcStart',
-		stripDfpAdPrefixFrom(advert.id),
-	);
+	eventTimer.mark('sdcStart', stripDfpAdPrefixFrom(advert.id));
 
 	// Only make the request once
 	if (bidPromise) {
@@ -188,10 +185,7 @@ const requestBids = async (advert: Advert): Promise<void> => {
 						? response.data.bid
 						: undefined;
 				setSlotTargeting(advert, response.data, bid);
-				eventTimer.mark(
-					'sdcEnd',
-					stripDfpAdPrefixFrom(advert.id),
-				);
+				eventTimer.mark('sdcEnd', stripDfpAdPrefixFrom(advert.id));
 				return {
 					props: response.data.module.props,
 					...(bid ? { bid } : {}),

@@ -55,7 +55,7 @@ const slotMarks = [
 	'prebidStart',
 	'adOnPage',
 	'viewable',
-	'sdcStart'
+	'sdcStart',
 ] as const;
 
 type SlotMark = (typeof slotMarks)[number];
@@ -67,7 +67,7 @@ const slotMeasures = [
 	'prepareSlot',
 	'prebid',
 	'fetchAd',
-	'sdc'
+	'sdc',
 ] as const;
 
 type SlotMeasure = (typeof slotMeasures)[number];
