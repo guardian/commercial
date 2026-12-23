@@ -17,6 +17,8 @@ import {
 	getViewLog,
 	shouldHideSupportMessaging,
 } from './targeting';
+import { EventTimer } from '@guardian/commercial-core';
+import { stripDfpAdPrefixFrom } from '../utils';
 
 interface ModuleData<PROPS> {
 	name: string;
@@ -165,6 +167,9 @@ let bidPromise: Promise<SdcInline1Props | null> | undefined;
 const SDC_TIMEOUT_IN_MILLIS = 1500;
 
 const requestBids = async (advert: Advert): Promise<void> => {
+	const eventTimer = EventTimer.get();
+	eventTimer.mark('sdcStart', stripDfpAdPrefixFrom(advert.id));
+
 	// Only make the request once
 	if (bidPromise) {
 		await bidPromise;
@@ -180,6 +185,7 @@ const requestBids = async (advert: Advert): Promise<void> => {
 						? response.data.bid
 						: undefined;
 				setSlotTargeting(advert, response.data, bid);
+				eventTimer.mark('sdcEnd', stripDfpAdPrefixFrom(advert.id));
 				return {
 					props: response.data.module.props,
 					...(bid ? { bid } : {}),
