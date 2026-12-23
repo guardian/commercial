@@ -473,7 +473,7 @@ class Advert extends EventTarget {
 			(sdc.isInline1Preview() ||
 				isUserInTest('commercial-next-best-action'))
 		) {
-			log('commercial', 'Requesting a Next Best Action bid for Inline1');
+			log('commercial', '[NBA] Requesting an SDC bid for inline1');
 			bidRequests.push(sdc.requestBids(this));
 		}
 
