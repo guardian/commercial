@@ -62,7 +62,10 @@ const bidResponse = {
 const mockFetch = jest.fn();
 
 const createStubAdvert = (): Advert =>
-	({ id: 'dfp-ad--inline1', slot: { setConfig: jest.fn() } }) as unknown as Advert;
+	({
+		id: 'dfp-ad--inline1',
+		slot: { setConfig: jest.fn() },
+	}) as unknown as Advert;
 
 describe('sdc', () => {
 	const originalUrl = window.location.href;
