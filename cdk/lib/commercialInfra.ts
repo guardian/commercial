@@ -54,7 +54,7 @@ export class CommercialInfra extends GuStack {
 	}
 
 	/**
-	 * Allows fetching the SSM parameteer for org artifacts
+	 * Allows fetching the SSM parameter for org artifacts
 	 */
 	private getArtifactsSsmParameter() {
 		return new PolicyStatement({

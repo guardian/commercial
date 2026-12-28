@@ -349,7 +349,7 @@ const onMessage = async (event: MessageEvent): Promise<void> => {
 			// value ourselves, this would only make the solution more complex.
 			// That means a listener can ignore the cumulated return value and
 			// return something else entirely—life is unfair.
-			// We don't know what each callack will be made of, we don't want to.
+			// We don't know what each callback will be made of, we don't want to.
 			// And so we wrap each call in a promise chain, in case one drops the
 			// occasional fastdom bomb in the middle.
 			listener.reduce<Promise<unknown>>(

@@ -73,7 +73,7 @@ const initSlotIas = (
 			];
 			const iasDataCallback = (targetingJSON: string) => {
 				/*  There is a name-clash with the `fr` targeting returned by IAS
-                and the `fr` paramater we already use for frequency. Therefore
+                and the `fr` parameter we already use for frequency. Therefore
                 we apply the targeting to the slot ourselves and rename the IAS
                 fr parameter to `fra` (given that, here, it relates to fraud).
             */
