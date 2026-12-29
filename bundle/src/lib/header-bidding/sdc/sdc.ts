@@ -1,3 +1,4 @@
+import { EventTimer } from '@guardian/commercial-core';
 import { getLocale } from '@guardian/commercial-core/geo/get-locale';
 import { isObject, log, storage } from '@guardian/libs';
 import { getWeeklyArticleHistory } from '@guardian/support-dotcom-components';
@@ -9,6 +10,7 @@ import type {
 import type { Advert } from '../../../define/Advert';
 import { adSlotIdPrefix } from '../../dfp/dfp-env-globals';
 import { isUserLoggedIn } from '../../identity/api';
+import { stripDfpAdPrefixFrom } from '../utils';
 import {
 	getAuthHeaders,
 	getBrowserId,
@@ -165,6 +167,9 @@ let bidPromise: Promise<SdcInline1Props | null> | undefined;
 const SDC_TIMEOUT_IN_MILLIS = 1500;
 
 const requestBids = async (advert: Advert): Promise<void> => {
+	const eventTimer = EventTimer.get();
+	eventTimer.mark('sdcStart', stripDfpAdPrefixFrom(advert.id));
+
 	// Only make the request once
 	if (bidPromise) {
 		await bidPromise;
@@ -180,6 +185,7 @@ const requestBids = async (advert: Advert): Promise<void> => {
 						? response.data.bid
 						: undefined;
 				setSlotTargeting(advert, response.data, bid);
+				eventTimer.mark('sdcEnd', stripDfpAdPrefixFrom(advert.id));
 				return {
 					props: response.data.module.props,
 					...(bid ? { bid } : {}),
