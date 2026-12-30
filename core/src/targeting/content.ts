@@ -104,7 +104,45 @@ const getVideoLength = (videoLength: number): ContentTargeting['vl'] => {
 	return videoLengths[index] ?? null;
 };
 
-const getUrlKeywords = (url: SharedTargeting['url']): string[] => {
+const isValidPuzzleKeyword = (word: string): boolean =>
+	word !== '' && word !== 'and';
+
+/**
+ * Extracts puzzle keywords from the path segments after
+ * `puzzles-and-games`, splitting hyphenated segments into individual keywords.
+ *
+ * @param url - The page URL to extract puzzle keywords from.
+ * @returns The puzzle URL keywords.
+ */
+const getPuzzleUrlKeywords = (
+	url: SharedTargeting['url'],
+	section: 'crosswords' | 'puzzles-and-games',
+): string[] => {
+	const segments = url.split('/');
+	const sectionIndex = segments.indexOf(section);
+	if (sectionIndex === -1) return [];
+
+	return segments
+		.slice(sectionIndex)
+		.flatMap((segment) => segment.split('-'))
+		.filter(isValidPuzzleKeyword)
+		.filter(Boolean);
+};
+
+const getUrlKeywords = (
+	url: SharedTargeting['url'],
+	section: ContentTargeting['s'],
+): string[] => {
+	const isCrosswordPage = section === 'crosswords';
+	if (isCrosswordPage) {
+		return getPuzzleUrlKeywords(url, 'crosswords');
+	}
+
+	const isPuzzlePage = section === 'puzzles';
+	if (isPuzzlePage) {
+		return getPuzzleUrlKeywords(url, 'puzzles-and-games');
+	}
+
 	const lastSegment = url
 		.split('/')
 		.filter(Boolean) // This handles a trailing slash
@@ -166,7 +204,7 @@ const getContentTargeting = ({
 	webPublicationDate,
 	keywords,
 }: Content): ContentTargeting => {
-	const urlkw = getUrlKeywords(path);
+	const urlkw = getUrlKeywords(path, section);
 	return {
 		dcre: eligibleForDCR ? 't' : 'f',
 		rc: calculateRecentlyPublishedBucket(webPublicationDate),
