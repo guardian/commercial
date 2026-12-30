@@ -60,7 +60,7 @@ const canLoadHeaderBidders = (): boolean =>
 	!isInCanada();
 
 /**
- * Cleans an object for targetting. Removes empty strings and other falsy values.
+ * Cleans an object for targeting. Removes empty strings and other falsy values.
  * @param o object with falsy values
  * @returns {Record<string, string | string[]>} object with only non-empty strings, or arrays of non-empty strings.
  */

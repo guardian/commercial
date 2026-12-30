@@ -2,7 +2,7 @@ import type { Cookie } from '@playwright/test';
 import { type Page } from '@playwright/test';
 import { ORIGIN } from '../../playwright.config';
 
-// Log commercial logs to playwight console
+// Log commercial logs to playwright console
 const LOG_COMMERCIAL = false;
 
 type FrontendModel = {
@@ -141,7 +141,7 @@ const logUnfilledSlots = (page: Page) => {
 	});
 };
 
-// Log commercial logs to playwight console
+// Log commercial logs to playwright console
 const logCommercial = (page: Page) => {
 	page.on('console', (msg) => {
 		const label = JSON.stringify(msg.args()[0]);

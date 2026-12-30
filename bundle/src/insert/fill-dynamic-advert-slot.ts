@@ -25,7 +25,7 @@ const fillDynamicAdSlot = (
 		window.googletag.cmd.push(() => {
 			// Don't recreate an advert if one has already been created for this slot
 			if (dfpEnv.adverts.has(adSlot.id)) {
-				const errorMessage = `Attempting to add slot with exisiting id ${adSlot.id}`;
+				const errorMessage = `Attempting to add slot with existing id ${adSlot.id}`;
 				log('commercial', errorMessage);
 				return;
 			}

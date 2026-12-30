@@ -182,12 +182,12 @@ export const overridePriceBucket = (
 	if (priceBucket !== defaultPriceBucket) {
 		log(
 			'commercial',
-			`${bidder} price bucket for size (${width}x${height}) with cpm ${cpm} overriden from ${defaultPriceBucket} to ${priceBucket}`,
+			`${bidder} price bucket for size (${width}x${height}) with cpm ${cpm} overridden from ${defaultPriceBucket} to ${priceBucket}`,
 		);
 	} else {
 		log(
 			'commercial',
-			`${bidder} price bucket for size (${width}x${height}) with cpm ${cpm} not overriden (${priceBucket})`,
+			`${bidder} price bucket for size (${width}x${height}) with cpm ${cpm} not overridden (${priceBucket})`,
 		);
 	}
 	return priceBucket;

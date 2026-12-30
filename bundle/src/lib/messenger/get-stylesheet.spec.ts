@@ -4,7 +4,7 @@ const { getStyles, isStyleSpecs } = _;
 
 let styleSheets: StyleSheetList;
 
-// an aproximation of the register callback
+// an approximation of the register callback
 const register = (specs: unknown, styleSheets: StyleSheetList) => {
 	if (isStyleSpecs(specs)) {
 		return getStyles(specs, styleSheets);

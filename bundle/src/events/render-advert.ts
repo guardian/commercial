@@ -192,7 +192,7 @@ const addContainerClass = async (
 };
 
 /**
- * Check if the ad slot has a corresponding iframe to indicte the ad has rendered.
+ * Check if the ad slot has a corresponding iframe to indicate the ad has rendered.
  * @param adSlot
  * @returns
  */

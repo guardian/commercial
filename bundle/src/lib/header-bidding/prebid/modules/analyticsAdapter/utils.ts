@@ -41,7 +41,7 @@ function getBidderCode(args: Bid): string {
 	if (args.adserverTargeting) {
 		/**
 		 * Each Ozone bid contains information about all the other bids.
-		 * To pinpoint which advertiser is reponsible for the bid,
+		 * To pinpoint which advertiser is responsible for the bid,
 		 * we can match `adId` against the adserverTargeting key-values for each.
 		 *
 		 * For example, given `oz_appnexus_adId: "123abc456def789-0-0"`,

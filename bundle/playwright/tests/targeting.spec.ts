@@ -141,7 +141,7 @@ test.describe('Prebid targeting', () => {
 		return page.route(`${bidderURLs.criteo}**`, (route) => {
 			const url = route.request().url();
 			if (url.includes(bidderURLs.criteo)) {
-				// The mock bid reponse impid must match that sent in the request
+				// The mock bid response impid must match that sent in the request
 				const postData = route.request().postData();
 				const json = JSON.parse(
 					postData?.toString() ?? '',

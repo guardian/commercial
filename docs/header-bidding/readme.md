@@ -26,7 +26,7 @@ GAM is invoked to display an ad. It will use the page targeting object to try to
 
 ### 4. GAM Line Item Matching
 
-In GAM we have programmtically created line items for each third party vendor and price level (e.g £0.50, £0.55, £0.60 etc) to match against each possible winning auction bid.
+In GAM we have programmatically created line items for each third party vendor and price level (e.g £0.50, £0.55, £0.60 etc) to match against each possible winning auction bid.
 
 ### 5. GAM Renders Advert On Client
 
@@ -124,7 +124,7 @@ window.pbjs.requestBids({
 
 As we saw previously in `load-advert.ts` when all header bidding suppliers have resolved, GAM is called to display the advert.
 
-GAM will use the properties set by `prebid.js` on the page targetting object.
+GAM will use the properties set by `prebid.js` on the page targeting object.
 
 ```ts
 // simplified
@@ -207,7 +207,7 @@ Some bidder-specific ad formats are referred to by name in the code without furt
 
 You may have noticed that there are separate line items for each bid price.
 
-Each of these line items are programatically created by scripts in the following Scala repository:
+Each of these line items are programmatically created by scripts in the following Scala repository:
 
 https://github.com/guardian/commercial-tools/tree/main/dfp-line-item-creator
 

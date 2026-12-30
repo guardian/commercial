@@ -32,7 +32,7 @@ const config = {
 	resolve: {
 		modules: [
 			join(import.meta.dirname, 'src'),
-			'node_modules', // default location, but we're overiding above, so it needs to be explicit
+			'node_modules', // default location, but we're overriding above, so it needs to be explicit
 		],
 		alias: {
 			svgs: join(import.meta.dirname, 'static', 'svg'),
