@@ -226,6 +226,67 @@ describe('Content Targeting', () => {
 
 			expect(targeting).toMatchObject(expected);
 		});
+
+		describe('Puzzle URL keywords', () => {
+			test('Handles puzzle URLs', () => {
+				const path: SharedTargeting['url'] =
+					'/puzzles-and-games/trivia-and-quizzes/film-reveal/2026-12-24';
+
+				const targeting = getContentTargeting({
+					...defaultValues,
+					path,
+					section: 'puzzles',
+				});
+
+				expect(targeting.urlkw).toEqual([
+					'puzzles',
+					'games',
+					'trivia',
+					'quizzes',
+					'film',
+					'reveal',
+					'2026',
+					'12',
+					'24',
+				]);
+			});
+
+			test('Handles double hyphens in puzzle URLs', () => {
+				const path: SharedTargeting['url'] = '/crosswords/quick/17671';
+
+				const targeting = getContentTargeting({
+					...defaultValues,
+					path,
+					section: 'crosswords',
+				});
+
+				expect(targeting.urlkw).toEqual([
+					'crosswords',
+					'quick',
+					'17671',
+				]);
+			});
+
+			test('Returns no keywords if the puzzle section identifier is absent', () => {
+				const targeting = getContentTargeting({
+					...defaultValues,
+					path: '/crosswords/quick-crossword',
+					section: 'puzzles',
+				});
+
+				expect(targeting.urlkw).toEqual([]);
+			});
+
+			test('Returns "puzzles" and "games" if the URL ends at the puzzle section URL identifier', () => {
+				const targeting = getContentTargeting({
+					...defaultValues,
+					path: '/puzzles-and-games',
+					section: 'puzzles',
+				});
+
+				expect(targeting.urlkw).toEqual(['puzzles', 'games']);
+			});
+		});
 	});
 
 	describe('Recently published content (rc)', () => {
