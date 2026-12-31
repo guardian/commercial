@@ -1,5 +1,6 @@
 import { getCurrentBreakpoint } from '../../lib/detect/detect-breakpoint';
 import { removeDisabledSlots } from '../consented/remove-slots';
+import { removeRightAdForOverlapPrototype } from '../shared/prototype-right-ad-overlap';
 import { defineSlot } from './define-slot';
 
 const isTabletOrMobile = () => {
@@ -9,6 +10,7 @@ const isTabletOrMobile = () => {
 
 const initFixedSlots = async (): Promise<void> => {
 	await removeDisabledSlots();
+	await removeRightAdForOverlapPrototype();
 
 	// We remove top-above-nav on both tablet and mobile for consentless
 	// due to issues with ad sizing in OptOut at the tablet breakpoint

@@ -462,11 +462,11 @@ const enforceRules = (
 			rules.opponentSelectorRules,
 		)) {
 			[filtered, exclusions] = partitionCandidates(
-				candidates,
+				candidates, // by this point the candidate is the filterd ones only L:455
 				(candidate) =>
 					testCandidates(
-						rule,
-						candidate,
+						rule, //{marginBottom: 500, marginTop: 500,}
+						candidate, // { top: 100, bottom: 140, element: paragraphA, meta: { tooClose: [], overlaps: [] } },
 						measurements.opponents?.[selector] ?? [],
 					),
 			);
@@ -560,7 +560,7 @@ const getCandidates = (
 };
 
 const getDimensions = (element: HTMLElement): Readonly<SpacefinderItem> => {
-	let bottom = element.offsetTop + element.offsetHeight;
+	let bottom = element.offsetTop + element.offsetHeight; //position of the paragraph’s bottom edge measured from the top of that offset parent
 
 	/*
 	 * Special handling for rich links: we don't wait for rich link images to load before running Spacefinder.
