@@ -218,8 +218,8 @@ importers:
         specifier: 8.1.5
         version: 8.1.5
       '@changesets/cli':
-        specifier: 3.1.0
-        version: 3.1.0
+        specifier: 3.2.0
+        version: 3.2.0
       '@guardian/browserslist-config':
         specifier: 10.0.0
         version: 10.0.0(browserslist@4.29.6)(tslib@2.8.1)
@@ -236,8 +236,8 @@ importers:
         specifier: 8.74.0
         version: 8.74.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       es-check:
-        specifier: 9.9.1
-        version: 9.9.1
+        specifier: 9.9.2
+        version: 9.9.2
       eslint:
         specifier: 10.16.0
         version: 10.16.0(supports-color@8.1.1)
@@ -245,14 +245,14 @@ importers:
         specifier: 7.0.2
         version: 7.0.2(eslint@10.16.0(supports-color@8.1.1))
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       husky:
         specifier: 9.1.7
         version: 9.1.7
       lint-staged:
-        specifier: 17.6.3
-        version: 17.6.3
+        specifier: 17.7.0
+        version: 17.7.0
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -335,8 +335,8 @@ importers:
         specifier: 1.0.12
         version: 1.0.12
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       html-webpack-plugin:
         specifier: 5.6.8
         version: 5.6.8(webpack@5.113.0)
@@ -353,8 +353,8 @@ importers:
         specifier: 4.0.0
         version: 4.0.0(jest-environment-jsdom@30.5.2(supports-color@8.1.1))
       lint-staged:
-        specifier: 17.6.3
-        version: 17.6.3
+        specifier: 17.7.0
+        version: 17.7.0
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
@@ -405,7 +405,7 @@ importers:
     devDependencies:
       '@guardian/cdk':
         specifier: 67.3.2
-        version: 67.3.2(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)
+        version: 67.3.2(aws-cdk-lib@2.279.0(constructs@10.8.1))(aws-cdk@2.1150.0)(constructs@10.8.1)
       '@guardian/tsconfig':
         specifier: 2.0.0
         version: 2.0.0
@@ -416,11 +416,11 @@ importers:
         specifier: 26.6.11
         version: 26.6.11
       aws-cdk:
-        specifier: 2.1149.0
-        version: 2.1149.0
+        specifier: 2.1150.0
+        version: 2.1150.0
       aws-cdk-lib:
-        specifier: 2.278.0
-        version: 2.278.0(constructs@10.8.1)
+        specifier: 2.279.0
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 10.8.1
         version: 10.8.1
@@ -476,8 +476,8 @@ packages:
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
 
-  '@aws-cdk/asset-awscli-v1@2.2.297':
-    resolution: {integrity: sha512-8Fqkqn0ddOQoZHg3nTzwJ+ZZn9sogXy6G9JQO8lH3nbU8ZNSPXwfL+1yXFjwnchuL8AOfU5qrWaLl4JYcN40ZA==}
+  '@aws-cdk/asset-awscli-v1@2.2.298':
+    resolution: {integrity: sha512-RdZtjdGvEU2LXxjtXWKpWgaacFELzUzr/dLv+a7CdlfVqEtieDPDJi29XhxRlNkLk0pKt3N23dBFLE1ELZkbLA==}
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3':
     resolution: {integrity: sha512-98We1QWfin9vtuuQtNFhIIAEWb8CreyYTAP0Vn8HqSBoNiFJM9nZgifJeQawT9Wq0NX1HCNFlxCyTccIrK1PSA==}
@@ -1805,8 +1805,8 @@ packages:
     resolution: {integrity: sha512-FdS99KzRb4fVUCeMcXcIyUCa6wkUHVyIqFEd1joVERZ+dOVHV77Aq4owRKnfb5LDJ1Ank1ZY+9b0qJG6jGHDIg==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@changesets/cli@3.1.0':
-    resolution: {integrity: sha512-5kiOk7//PkF2M0kdSR/cAlGVSCRH7BGTLjoR3KL/AVUw5/mnT0xFsCh1atajczKbup8tKDnG4UIW2ZpFHn62fw==}
+  '@changesets/cli@3.2.0':
+    resolution: {integrity: sha512-nvhvc22zwAbkKSmI41TWmPRpd749zFxabr8rxl7cV8cUrp5N5d8o+I3QhOR3tjjypweY1QpV0b4Q2FEeqzeAfA==}
     engines: {node: ^22.11 || ^24 || >=26, npm: '>=10.9.0', pnpm: '>=10.0.0', yarn: '>=4.5.2'}
     hasBin: true
 
@@ -3203,8 +3203,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  aws-cdk-lib@2.278.0:
-    resolution: {integrity: sha512-E5OfaAeWGpZk9TWUodhsNLLCPzM8ObydK5BewEgfOGwYt6UA+8po/+SyLLuFr4DoSjw17vMZg9eCNP6nlymNJg==}
+  aws-cdk-lib@2.279.0:
+    resolution: {integrity: sha512-beYzen9rzw7GAtLypYJAC3jEGlH9jLtI0bx/dHt2EP74nZhvd3dJGSsUGSfxYRPzMo1ZngxMQKQEd/7/opUDNg==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
       constructs: ^10.5.0
@@ -3222,9 +3222,9 @@ packages:
       - yaml
       - mime-types
 
-  aws-cdk@2.1149.0:
-    resolution: {integrity: sha512-Cj6iGj/lVCf8iSFNZeSjpTbh42yO1uINg9pSYcBJ3wfTwWRk0xQGu2YAi/iON+RWEWGJlJNT+TNewBx05Wd9Sw==}
-    engines: {node: '>= 18.0.0'}
+  aws-cdk@2.1150.0:
+    resolution: {integrity: sha512-As5zs8aeIaBmrX3vFroo1C+oKVAPL0fAmupF9A1uc3oBiRPArQbkdTEEnc6ojcpHx0f7J4U/xKO9nqgV1+l6fQ==}
+    engines: {node: '>= 22.0.0'}
     hasBin: true
 
   axe-core@4.13.0:
@@ -3953,8 +3953,8 @@ packages:
     resolution: {integrity: sha512-2FpH9Q5i2RRwyEP1AylXe6nYLR5OhaJTZwmlcP0dL/+JCbgg7yyEo/sEK6HeGZRf3dFpWwThaRHVApXSkW3xeg==}
     engines: {node: '>= 0.4'}
 
-  es-check@9.9.1:
-    resolution: {integrity: sha512-B69KKEYsh7Vqsp2EXws6gaqFdgzVMyvynXHXLAGy3DQAFHYTqtHSyEdg3SuUOyAX2/scMTk9luiMD0tkUakMFw==}
+  es-check@9.9.2:
+    resolution: {integrity: sha512-rc4sb8v2DJ+L7Z21C2K1QuEfq88wBS68zr4hZ21tr97Bn62SDJ1RZxA9/XLe0ffVzvPUvkyfxCirJEBFpt7ocg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -4377,8 +4377,8 @@ packages:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
     engines: {node: '>=18'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globals@17.6.0:
@@ -5081,8 +5081,8 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  lint-staged@17.6.3:
-    resolution: {integrity: sha512-MuBskhLFmGK37UlEVMRS5GrMEE3lDZsnCuI9jF0zlxJ+sTSeNiTKaPcx3ewVmAHYXQmrQZapeVuC1RMpDARWsQ==}
+  lint-staged@17.7.0:
+    resolution: {integrity: sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==}
     engines: {node: '>=22.22.1'}
     hasBin: true
 
@@ -6688,7 +6688,7 @@ snapshots:
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
 
-  '@aws-cdk/asset-awscli-v1@2.2.297': {}
+  '@aws-cdk/asset-awscli-v1@2.2.298': {}
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3': {}
 
@@ -8488,7 +8488,7 @@ snapshots:
     dependencies:
       '@changesets/types': 7.1.0
 
-  '@changesets/cli@3.1.0':
+  '@changesets/cli@3.2.0':
     dependencies:
       '@changesets/apply-release-plan': 8.2.0
       '@changesets/assemble-release-plan': 7.1.0
@@ -8665,13 +8665,13 @@ snapshots:
       browserslist: 4.29.6
       tslib: 2.8.1
 
-  '@guardian/cdk@67.3.2(aws-cdk-lib@2.278.0(constructs@10.8.1))(aws-cdk@2.1149.0)(constructs@10.8.1)':
+  '@guardian/cdk@67.3.2(aws-cdk-lib@2.279.0(constructs@10.8.1))(aws-cdk@2.1150.0)(constructs@10.8.1)':
     dependencies:
       '@aws-sdk/client-ec2': 3.1177.0
       '@aws-sdk/client-ssm': 3.1177.0
       '@aws-sdk/credential-providers': 3.1177.0
-      aws-cdk: 2.1149.0
-      aws-cdk-lib: 2.278.0(constructs@10.8.1)
+      aws-cdk: 2.1150.0
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       chalk: 4.1.2
       codemaker: 1.143.0
       constructs: 10.8.1
@@ -10110,14 +10110,14 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  aws-cdk-lib@2.278.0(constructs@10.8.1):
+  aws-cdk-lib@2.279.0(constructs@10.8.1):
     dependencies:
-      '@aws-cdk/asset-awscli-v1': 2.2.297
+      '@aws-cdk/asset-awscli-v1': 2.2.298
       '@aws-cdk/asset-node-proxy-agent-v6': 2.1.3
       '@aws-cdk/cloud-assembly-schema': 55.7.0
       constructs: 10.8.1
 
-  aws-cdk@2.1149.0: {}
+  aws-cdk@2.1150.0: {}
 
   axe-core@4.13.0: {}
 
@@ -10833,7 +10833,7 @@ snapshots:
       unbox-primitive: 1.1.0
       which-typed-array: 1.1.22
 
-  es-check@9.9.1:
+  es-check@9.9.2:
     dependencies:
       acorn: 8.19.0
       browserslist: 4.29.6
@@ -11433,7 +11433,7 @@ snapshots:
 
   globals@15.15.0: {}
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   globals@17.6.0: {}
 
@@ -12407,7 +12407,7 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  lint-staged@17.6.3:
+  lint-staged@17.7.0:
     dependencies:
       picomatch: 4.0.7
       string-argv: 0.4.0
